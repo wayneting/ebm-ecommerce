@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppDirect 風格 - 經銷商產品型錄範本</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0066FF;
+  --deep-blue: #1E40AF;
+  --sky: #3B82F6;
+  --green: #22C55E;
+  --yellow: #FBBF24;
+  --bg: #F9FAFB;
+  --card: #FFFFFF;
+  --border: #E5E7EB;
+  --text: #111827;
+  --text-muted: #6B7280;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 10px 30px rgba(0, 102, 255, 0.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Noto Sans TC', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Top Bar */
+.topbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--text);
+}
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--sky) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 900;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cart-btn {
+  padding: 8px 16px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6B46C1, #EC4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Hero Search */
+.hero {
+  background: linear-gradient(135deg, #0066FF 0%, #1E40AF 100%);
+  color: white;
+  padding: 64px 32px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.hero p {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 32px;
+}
+.search-box {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  background: white;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+.search-input {
+  flex: 1;
+  border: none;
+  padding: 14px 24px;
+  font-size: 16px;
+  outline: none;
+  border-radius: 999px;
+  color: var(--text);
+  font-family: inherit;
+}
+.search-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Category Pills */
+.categories {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+}
+.category-pill {
+  padding: 8px 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.category-pill:hover { border-color: var(--primary); color: var(--primary); }
+.category-pill.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Featured Section */
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+.section h2 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.view-all {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.product-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  font-size: 18px;
+}
+.featured-badge {
+  background: linear-gradient(135deg, #FBBF24, #F59E0B);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.product-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.product-vendor {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.product-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.stars { color: var(--yellow); font-size: 14px; }
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.product-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+.product-price small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.add-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.add-btn:hover { background: #16A34A; }
+
+/* Product Logo Colors */
+.logo-mobipacs { background: linear-gradient(135deg, #0066FF, #3B82F6); }
+.logo-imageqc { background: linear-gradient(135deg, #22C55E, #16A34A); }
+.logo-agileris { background: linear-gradient(135deg, #6B46C1, #8B5CF6); }
+.logo-epspi { background: linear-gradient(135deg, #F76E11, #EAB308); }
+.logo-camerapi { background: linear-gradient(135deg, #EC4899, #F43F5E); }
+.logo-excd { background: linear-gradient(135deg, #0B2447, #19376D); }
+
+/* Partner Wall */
+.partners {
+  background: white;
+  padding: 48px 32px;
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.partners h3 {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+.partner-logos {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: center;
+}
+.partner-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #94A3B8;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.partner-logo:hover { opacity: 1; }
+
+@media (max-width: 768px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 32px; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-logo">E</div>
+    EBM Marketplace
+  </div>
+  <div class="topbar-actions">
+    <div class="cart-btn">🛒 購物車 (0)</div>
+    <div class="avatar">W</div>
+  </div>
+</div>
+
+<!-- Hero with Search -->
+<div class="hero">
+  <h1>EBM 醫療 IT 產品市集</h1>
+  <p>探索 6+ 款專業醫療資訊解決方案，一站式滿足醫療院所數位轉型需求</p>
+  <div class="search-box">
+    <input type="text" class="search-input" placeholder="搜尋產品、類別或功能...">
+    <button class="search-btn">搜尋</button>
+  </div>
+</div>
+
+<!-- Category Pills -->
+<div class="categories">
+  <div class="category-pill active">全部產品</div>
+  <div class="category-pill">影像管理</div>
+  <div class="category-pill">報告系統</div>
+  <div class="category-pill">品質管控</div>
+  <div class="category-pill">報價工具</div>
+  <div class="category-pill">文件管理</div>
+  <div class="category-pill">臨床輔助</div>
+</div>
+
+<!-- Featured -->
+<div class="section">
+  <div class="section-header">
+    <h2>🌟 精選熱門產品</h2>
+    <a href="#" class="view-all">查看全部 →</a>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-logo logo-mobipacs">MP</div>
+        <div class="featured-badge">Featured</div>
+      </div>
+      <h3>MobiPACS</h3>
+      <div class="product-vendor">by EBM Technologies</div>
+      <div class="product-desc">行動優先的醫學影像儲傳系統，支援 iOS / Android 即時查閱，HIPAA 合規。</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.9 · 128 條評論</span>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">依規模 <small>/ 年</small></div>
+        <button class="add-btn">+ 加入</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-logo logo-agileris">AR</div>
+        <div class="featured-badge">Featured</div>
+      </div>
+      <h3>AgileRIS</h3>
+      <div class="product-vendor">by EBM Technologies</div>
+      <div class="product-desc">雲原生放射資訊系統，零學習曲線，讓放射師隨時隨地完成報告產製。</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.8 · 96 條評論</span>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">聯絡業務</div>
+        <button class="add-btn">+ 加入</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-logo logo-imageqc">QC</div>
+      </div>
+      <h3>ImageQC</h3>
+      <div class="product-vendor">by EBM Technologies</div>
+      <div class="product-desc">自動化影像品管系統，即時異常偵測與追溯性記錄，符合臨床稽核需求。</div>
+      <div class="product-rating">
+        <span class="stars">★★★★☆</span>
+        <span>4.7 · 74 條評論</span>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">NT$依規模</div>
+        <button class="add-btn">+ 加入</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-logo logo-epspi">EP</div>
+        <div class="featured-badge">NEW</div>
+      </div>
+      <h3>EPS Pi</h3>
+      <div class="product-vendor">by EBM Technologies</div>
+      <div class="product-desc">互動式產品報價導航系統，引導式問答幫助業務快速產出精準報價。</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span>5.0 · 42 條評論</span>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">免費試用</div>
+        <button class="add-btn">+ 加入</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- All Products -->
+<div class="section">
+  <div class="section-header">
+    <h2>所有產品</h2>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-logo logo-camerapi">CP</div>
+      </div>
+      <h3>Camera Pi</h3>
+      <div class="product-vendor">by EBM Technologies</div>
+      <div class="product-desc">智慧醫學影像擷取解決方案，無縫整合 PACS 與 RIS，高解析輸出。</div>
+      <div class="product-rating">
+        <span class="stars">★★★★☆</span>
+        <span>4.6 · 58 條評論</span>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">聯絡業務</div>
+        <button class="add-btn">+ 加入</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-header">
+        <div class="product-logo logo-excd">EX</div>
+      </div>
+      <h3>ExCD</h3>
+      <div class="product-vendor">by EBM Technologies</div>
+      <div class="product-desc">企業級臨床文件管理系統，完整合規、全文檢索、多層次權限控管。</div>
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.9 · 87 條評論</span>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">依規模</div>
+        <button class="add-btn">+ 加入</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Partners -->
+<div class="partners">
+  <h3>受信於全台超過 200 家醫療院所</h3>
+  <div class="partner-logos">
+    <div class="partner-logo">醫學中心 A</div>
+    <div class="partner-logo">區域醫院 B</div>
+    <div class="partner-logo">影像中心 C</div>
+    <div class="partner-logo">診所聯盟 D</div>
+    <div class="partner-logo">醫療集團 E</div>
+  </div>
+</div>
+
+</body>
+</html>

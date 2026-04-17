@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBM Design Language · Living Styleguide</title>
+
+<!-- Tailwind CDN (development only, production should use Vite + @tailwindcss/postcss) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Vue 3 CDN（僅用於 Ch10 Module Price Configurator 的 live demo；正式專案走 Vite build） -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<!-- Google Fonts: Inter + Noto Sans TC + JetBrains Mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ebm: {
+            primary: '#0B2447',
+            secondary: '#19376D',
+            accent: '#00A1E0',
+            'accent-soft': '#576CBC',
+            cta: '#F76E11',
+            'cta-hover': '#E55A00',
+            success: '#22C55E',
+            warning: '#FBBF24',
+            error: '#EF4444',
+            info: '#3B82F6',
+            bg: '#F8FAFC',
+            card: '#FFFFFF',
+            text: '#1E293B',
+            'text-muted': '#64748B',
+            border: '#E2E8F0',
+            'border-strong': '#CBD5E1',
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'Noto Sans TC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        },
+        boxShadow: {
+          ebm: '0 4px 20px rgba(11, 36, 71, 0.08)',
+          'ebm-hover': '0 10px 40px rgba(11, 36, 71, 0.15)',
+          'ebm-cta': '0 10px 30px rgba(247, 110, 17, 0.25)',
+        },
+        backgroundImage: {
+          'ebm-gradient-hero': 'linear-gradient(135deg, #0B2447 0%, #19376D 100%)',
+          'ebm-gradient-accent': 'linear-gradient(135deg, #00A1E0 0%, #576CBC 100%)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    /* ==========================================
+       EBM Medical Blend — Design Tokens
+       (70% Conga + 20% DealHub + 10% AppDirect)
+       ========================================== */
+    --ebm-primary: #0B2447;
+    --ebm-secondary: #19376D;
+    --ebm-accent: #00A1E0;
+    --ebm-accent-soft: #576CBC;
+    --ebm-cta: #F76E11;
+    --ebm-cta-hover: #E55A00;
+    --ebm-success: #22C55E;
+    --ebm-warning: #FBBF24;
+    --ebm-error: #EF4444;
+    --ebm-info: #3B82F6;
+    --ebm-bg: #F8FAFC;
+    --ebm-card: #FFFFFF;
+    --ebm-text: #1E293B;
+    --ebm-text-muted: #64748B;
+    --ebm-border: #E2E8F0;
+    --ebm-radius: 12px;
+    --ebm-shadow: 0 4px 20px rgba(11, 36, 71, 0.08);
+    --ebm-shadow-hover: 0 10px 40px rgba(11, 36, 71, 0.15);
+    --ebm-gradient-hero: linear-gradient(135deg, #0B2447 0%, #19376D 100%);
+    --ebm-gradient-accent: linear-gradient(135deg, #00A1E0 0%, #576CBC 100%);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif; }
+
+  /* Living Styleguide Layout */
+  .sg-sidebar {
+    background: #0B2447;
+    color: #fff;
+  }
+  .sg-nav a {
+    display: block;
+    padding: 8px 16px;
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .sg-nav a:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .sg-nav a.active { color: #fff; border-left-color: #F76E11; background: rgba(247,110,17,0.1); }
+
+  /* Demo canvas 顯示區 */
+  .sg-demo {
+    background: #fff;
+    border: 1px solid var(--ebm-border);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 12px;
+  }
+  .sg-demo-dark {
+    background: var(--ebm-primary);
+    color: white;
+  }
+  .sg-demo-muted {
+    background: var(--ebm-bg);
+  }
+
+  /* Code snippet 區塊 */
+  .sg-code {
+    background: #0F172A;
+    color: #E2E8F0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .sg-code .tok-tag { color: #7DD3FC; }
+  .sg-code .tok-attr { color: #FCA5A5; }
+  .sg-code .tok-str { color: #FDBA74; }
+  .sg-code .tok-comment { color: #64748B; font-style: italic; }
+
+  /* Token badge / pill */
+  .sg-token-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #F1F5F9;
+    color: #475569;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Chapter navigation */
+  .sg-chapter {
+    scroll-margin-top: 32px;
+  }
+
+  /* Swatch 色票卡 */
+  .sg-swatch {
+    border: 1px solid var(--ebm-border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+  }
+  .sg-swatch-color {
+    height: 80px;
+  }
+  .sg-swatch-meta {
+    padding: 12px;
+  }
+
+  /* Placeholder 區塊（未填章節） */
+  .sg-placeholder {
+    border: 2px dashed var(--ebm-border-strong, #CBD5E1);
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 48px 32px;
+    text-align: center;
+    color: var(--ebm-text-muted);
+  }
+  .sg-placeholder h3 {
+    color: var(--ebm-primary);
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body class="bg-ebm-bg text-ebm-text">
+
+<!-- ============================================
+     Sidebar Navigation (固定)
+     ============================================ -->
+<aside class="sg-sidebar fixed left-0 top-0 h-screen w-64 overflow-y-auto z-20">
+  <div class="px-6 py-8 border-b border-white/10">
+    <div class="text-xl font-extrabold tracking-tight">EBM Design</div>
+    <div class="text-xs text-white/60 mt-1">Living Styleguide · v0.1</div>
+  </div>
+  <nav class="sg-nav py-4">
+    <div class="px-4 py-2 text-xs text-white/40 uppercase tracking-widest font-semibold">Foundations</div>
+    <a href="#ch-foundations">01 · Foundations</a>
+    <a href="#ch-typography">02 · Typography</a>
+
+    <div class="px-4 pt-6 py-2 text-xs text-white/40 uppercase tracking-widest font-semibold">Atoms</div>
+    <a href="#ch-buttons">03 · Buttons</a>
+    <a href="#ch-forms">04 · Form Controls</a>
+
+    <div class="px-4 pt-6 py-2 text-xs text-white/40 uppercase tracking-widest font-semibold">Molecules</div>
+    <a href="#ch-cards">05 · Cards</a>
+    <a href="#ch-navigation">06 · Navigation</a>
+    <a href="#ch-feedback">07 · Feedback</a>
+
+    <div class="px-4 pt-6 py-2 text-xs text-white/40 uppercase tracking-widest font-semibold">Organisms</div>
+    <a href="#ch-tables">08 · Tables</a>
+    <a href="#ch-modals">09 · Modals</a>
+
+    <div class="px-4 pt-6 py-2 text-xs text-white/40 uppercase tracking-widest font-semibold">EBM Commerce ⭐</div>
+    <a href="#ch-commerce">10 · Commerce</a>
+
+    <div class="px-4 pt-6 py-2 text-xs text-white/40 uppercase tracking-widest font-semibold">Patterns</div>
+    <a href="#ch-patterns">11 · Page Patterns</a>
+  </nav>
+</aside>
+
+<!-- ============================================
+     Main Content
+     ============================================ -->
+<main class="ml-64">
+
+  <!-- Page Header -->
+  <header class="bg-ebm-gradient-hero text-white px-12 py-20">
+    <div class="max-w-5xl">
+      <div class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-white/10 border border-white/20 mb-6">
+        EBM Technologies · 醫療 IT 電商平台
+      </div>
+      <h1 class="text-6xl font-extrabold tracking-tight mb-4 leading-tight">
+        EBM Design Language
+      </h1>
+      <p class="text-xl text-white/80 leading-relaxed max-w-3xl">
+        為 EBM 六產品線與電商平台打造的統一設計語言。基於 Conga 企業級深藍的信任感、
+        DealHub 的引導式互動、AppDirect 的 Marketplace 卡片，針對醫療 IT 客戶客製化。
+      </p>
+      <div class="flex gap-6 mt-8 text-sm text-white/70">
+        <div><span class="text-white/40">Stack:</span> Vue 3 + TypeScript + Tailwind</div>
+        <div><span class="text-white/40">API:</span> EBMECAPI v1 (.NET)</div>
+        <div><span class="text-white/40">Updated:</span> 2026-04-17</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================
+       01. Foundations
+       ============================================ -->
+  <section id="ch-foundations" class="sg-chapter px-12 py-16">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 01</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Foundations</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        基礎 design tokens — 色票、字級、間距、圓角、陰影。所有後續元件共用的底層語言。
+      </p>
+    </div>
+
+    <!-- 1.1 品牌色 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.1 品牌色票 (Brand Colors)</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">EBM Medical Blend 的五色心法：主色深藍建立信任、次色醫療藍建立專業、CTA 橘紅驅動行動、成功綠給予安心、白底提供清晰呼吸。</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#0B2447"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Primary</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#0B2447</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-primary</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#19376D"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Secondary</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#19376D</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-secondary</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#00A1E0"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Accent</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#00A1E0</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-accent</span></div>
+            <div class="text-xs text-ebm-text-muted mt-1">醫療藍，輔助色</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#F76E11"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">CTA</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#F76E11</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-cta</span></div>
+            <div class="text-xs text-ebm-text-muted mt-1">主要行動按鈕</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#576CBC"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Accent Soft</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#576CBC</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-accent-soft</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.2 語意色 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.2 語意色 (Semantic Colors)</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">用於操作回饋：成功、警告、錯誤、資訊。語意色在整個系統保持一致，避免讓用戶混淆狀態。</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#22C55E"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Success</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#22C55E</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-success</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#FBBF24"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Warning</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#FBBF24</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-warning</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#EF4444"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Error</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#EF4444</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-error</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#3B82F6"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Info</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#3B82F6</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-info</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.3 中性色 / 文字色 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.3 中性色階 (Neutrals)</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">背景、文字、邊框的中性色階。避免使用過多灰階，保持視覺乾淨。</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="sg-swatch">
+          <div class="sg-swatch-color border border-ebm-border" style="background:#FFFFFF"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Card</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#FFFFFF</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-card</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#F8FAFC"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Background</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#F8FAFC</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-bg</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#E2E8F0"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Border</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#E2E8F0</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-border</span></div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#CBD5E1"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Border-strong</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#CBD5E1</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#64748B"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm text-white -mt-8 mb-4 ml-3">樣式</div>
+            <div class="font-semibold text-sm">Text Muted</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#64748B</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-color" style="background:#1E293B"></div>
+          <div class="sg-swatch-meta">
+            <div class="font-semibold text-sm">Text</div>
+            <div class="text-xs text-ebm-text-muted font-mono mt-0.5">#1E293B</div>
+            <div class="text-xs mt-1"><span class="sg-token-pill">--ebm-text</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.4 間距 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.4 間距系統 (Spacing Scale)</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">以 4px 為基準的階梯式間距。對應 Tailwind 的 p-1, p-2, p-3...</p>
+
+      <div class="sg-demo">
+        <div class="space-y-3">
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:4px"></div><span class="font-mono text-xs w-20">4px</span><span class="sg-token-pill">--space-1</span><span class="text-xs text-ebm-text-muted">Tailwind: p-1</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:8px"></div><span class="font-mono text-xs w-20">8px</span><span class="sg-token-pill">--space-2</span><span class="text-xs text-ebm-text-muted">Tailwind: p-2</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:12px"></div><span class="font-mono text-xs w-20">12px</span><span class="sg-token-pill">--space-3</span><span class="text-xs text-ebm-text-muted">Tailwind: p-3</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:16px"></div><span class="font-mono text-xs w-20">16px</span><span class="sg-token-pill">--space-4</span><span class="text-xs text-ebm-text-muted">Tailwind: p-4</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:24px"></div><span class="font-mono text-xs w-20">24px</span><span class="sg-token-pill">--space-6</span><span class="text-xs text-ebm-text-muted">Tailwind: p-6 · 元件內邊距預設</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:32px"></div><span class="font-mono text-xs w-20">32px</span><span class="sg-token-pill">--space-8</span><span class="text-xs text-ebm-text-muted">Tailwind: p-8 · 卡片內邊距</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:48px"></div><span class="font-mono text-xs w-20">48px</span><span class="sg-token-pill">--space-12</span><span class="text-xs text-ebm-text-muted">Tailwind: p-12 · 區塊間距</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:64px"></div><span class="font-mono text-xs w-20">64px</span><span class="sg-token-pill">--space-16</span><span class="text-xs text-ebm-text-muted">Tailwind: p-16</span></div>
+          <div class="flex items-center gap-4"><div class="bg-ebm-accent h-4" style="width:96px"></div><span class="font-mono text-xs w-20">96px</span><span class="sg-token-pill">--space-24</span><span class="text-xs text-ebm-text-muted">Tailwind: p-24 · Section 上下</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.5 圓角 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.5 圓角 (Border Radius)</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">EBM 預設 <code class="sg-token-pill">12px</code>（Tailwind <code class="sg-token-pill">rounded-xl</code>）— 比 Conga 稍圓、比 DealHub 方，平衡嚴謹與親和。</p>
+
+      <div class="sg-demo">
+        <div class="grid grid-cols-6 gap-4">
+          <div class="text-center"><div class="h-20 bg-ebm-accent rounded-sm"></div><div class="text-xs mt-2 font-mono">4px</div><div class="text-xs text-ebm-text-muted">rounded-sm</div></div>
+          <div class="text-center"><div class="h-20 bg-ebm-accent rounded-md"></div><div class="text-xs mt-2 font-mono">8px</div><div class="text-xs text-ebm-text-muted">rounded-md · 按鈕</div></div>
+          <div class="text-center"><div class="h-20 bg-ebm-accent rounded-lg"></div><div class="text-xs mt-2 font-mono">12px</div><div class="text-xs text-ebm-text-muted">rounded-xl · 卡片預設</div></div>
+          <div class="text-center"><div class="h-20 bg-ebm-accent rounded-2xl"></div><div class="text-xs mt-2 font-mono">16px</div><div class="text-xs text-ebm-text-muted">rounded-2xl</div></div>
+          <div class="text-center"><div class="h-20 bg-ebm-accent rounded-3xl"></div><div class="text-xs mt-2 font-mono">24px</div><div class="text-xs text-ebm-text-muted">rounded-3xl · Hero</div></div>
+          <div class="text-center"><div class="h-20 w-20 bg-ebm-accent rounded-full mx-auto"></div><div class="text-xs mt-2 font-mono">full</div><div class="text-xs text-ebm-text-muted">rounded-full · badge</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.6 陰影 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.6 陰影 (Shadows)</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">EBM 陰影偏柔和、偏藍調，呼應主色。hover 時加深，提供層次感回饋。</p>
+
+      <div class="sg-demo">
+        <div class="grid grid-cols-4 gap-6">
+          <div class="bg-white rounded-xl p-6 shadow-sm text-center">
+            <div class="text-xs text-ebm-text-muted mt-8">shadow-sm</div>
+            <div class="text-xs text-ebm-text-muted mt-1">細線分隔</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-ebm text-center">
+            <div class="text-xs text-ebm-text-muted mt-8">shadow-ebm</div>
+            <div class="text-xs text-ebm-text-muted mt-1">卡片預設</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 shadow-ebm-hover text-center">
+            <div class="text-xs text-ebm-text-muted mt-8">shadow-ebm-hover</div>
+            <div class="text-xs text-ebm-text-muted mt-1">卡片 hover</div>
+          </div>
+          <div class="rounded-xl p-6 text-center" style="background:#F76E11; color:white; box-shadow: 0 10px 30px rgba(247,110,17,0.25)">
+            <div class="text-xs mt-8">shadow-ebm-cta</div>
+            <div class="text-xs opacity-75 mt-1">CTA hover</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.7 Snippet：tailwind.config extend -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">1.7 落地到 Tailwind（Vue 專案）</h3>
+      <p class="text-sm text-ebm-text-muted mb-4">複製以下設定到你的 <code class="sg-token-pill">tailwind.config.ts</code>，整個 EBM token 系統就能用 Tailwind utility 直接操作（<code class="sg-token-pill">bg-ebm-primary</code>、<code class="sg-token-pill">text-ebm-cta</code>、<code class="sg-token-pill">shadow-ebm</code>）。</p>
+
+<pre class="sg-code">// tailwind.config.ts
+import type { Config } from 'tailwindcss'
+
+export default {
+  content: ['./index.html', './src/**/*.{vue,ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        ebm: {
+          primary:      '#0B2447',
+          secondary:    '#19376D',
+          accent:       '#00A1E0',
+          'accent-soft':'#576CBC',
+          cta:          '#F76E11',
+          'cta-hover':  '#E55A00',
+          success:      '#22C55E',
+          warning:      '#FBBF24',
+          error:        '#EF4444',
+          info:         '#3B82F6',
+          bg:           '#F8FAFC',
+          card:         '#FFFFFF',
+          text:         '#1E293B',
+          'text-muted': '#64748B',
+          border:       '#E2E8F0',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      boxShadow: {
+        ebm:          '0 4px 20px rgba(11, 36, 71, 0.08)',
+        'ebm-hover':  '0 10px 40px rgba(11, 36, 71, 0.15)',
+        'ebm-cta':    '0 10px 30px rgba(247, 110, 17, 0.25)',
+      },
+      backgroundImage: {
+        'ebm-gradient-hero':   'linear-gradient(135deg, #0B2447 0%, #19376D 100%)',
+        'ebm-gradient-accent': 'linear-gradient(135deg, #00A1E0 0%, #576CBC 100%)',
+      },
+    },
+  },
+} satisfies Config
+</pre>
+    </div>
+  </section>
+
+  <!-- ============================================
+       02. Typography
+       ============================================ -->
+  <section id="ch-typography" class="sg-chapter px-12 py-16 bg-white border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 02</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Typography</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        字級、字重、行高。中文字採 Noto Sans TC、英文字與數字用 Inter，兩者在同一行無縫銜接。
+      </p>
+    </div>
+
+    <!-- 2.1 標題階層 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">2.1 標題階層</h3>
+      <div class="sg-demo space-y-6">
+        <div>
+          <div class="text-6xl font-extrabold text-ebm-primary leading-tight tracking-tight">零學習曲線</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-6xl · font-extrabold · 64px / 800</div>
+          <div class="text-xs text-ebm-text-muted">Hero H1 · 只用在 Landing 首屏</div>
+        </div>
+        <div>
+          <div class="text-5xl font-extrabold text-ebm-primary leading-tight tracking-tight">為什麼選擇 AgileRIS</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-5xl · font-extrabold · 48px / 800</div>
+          <div class="text-xs text-ebm-text-muted">Section 主標題</div>
+        </div>
+        <div>
+          <div class="text-4xl font-bold text-ebm-primary tracking-tight">Chapter 標題</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-4xl · font-bold · 36px / 700</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold text-ebm-primary">Card 標題 / 次層</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-3xl · font-bold · 30px / 700</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold text-ebm-primary">Sub-section 標題</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-2xl · font-bold · 24px / 700</div>
+        </div>
+        <div>
+          <div class="text-xl font-bold text-ebm-primary">元件區塊標題</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-xl · font-bold · 20px / 700</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 內文 -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">2.2 內文 (Body)</h3>
+      <div class="sg-demo space-y-5">
+        <div>
+          <div class="text-lg text-ebm-text leading-relaxed">Subtitle / Lead — 讓放射師隨時隨地，無需訓練即上手。從報告產製到影像存取，一站式完成現代放射科所有工作流程。</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-lg · 18px / 400 · leading-relaxed</div>
+        </div>
+        <div>
+          <div class="text-base text-ebm-text leading-relaxed">Body — EBM 的電子商務平台採用 Dongle-based 授權與 Module 模組化計價，讓客戶能彈性配置最符合自身需求的產品組合，同時享有 90 天的試用期（Day License）保障購買決策。</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-base · 16px / 400 · 預設內文</div>
+        </div>
+        <div>
+          <div class="text-sm text-ebm-text-muted">Small / Secondary — 搭配 Label、Helper text、Meta info 等次要訊息，使用 text-muted 色降低視覺權重。</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-sm · 14px / 400 · text-muted</div>
+        </div>
+        <div>
+          <div class="text-xs text-ebm-text-muted">Caption — 12px，極次要訊息，例如時間戳、版權、footnote。</div>
+          <div class="text-xs text-ebm-text-muted mt-2 font-mono">text-xs · 12px / 400</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 Eyebrow / Overline -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">2.3 Eyebrow / Overline</h3>
+      <p class="text-sm text-ebm-text-muted mb-4">章節上方的小標識（"Chapter 01"、"核心價值"），幫助用戶快速掃描架構。</p>
+      <div class="sg-demo">
+        <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest">核心價值</div>
+        <div class="text-5xl font-extrabold text-ebm-primary tracking-tight mt-3">為什麼選擇 AgileRIS</div>
+        <div class="text-lg text-ebm-text-muted mt-4 max-w-2xl">四大核心優勢，重新定義現代放射科的工作方式</div>
+      </div>
+<pre class="sg-code">&lt;div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest"&gt;核心價值&lt;/div&gt;
+&lt;h2 class="text-5xl font-extrabold text-ebm-primary tracking-tight mt-3"&gt;為什麼選擇 AgileRIS&lt;/h2&gt;
+&lt;p class="text-lg text-ebm-text-muted mt-4 max-w-2xl"&gt;四大核心優勢，重新定義現代放射科的工作方式&lt;/p&gt;</pre>
+    </div>
+
+    <!-- 2.4 中英混排 -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">2.4 中英混排示範</h3>
+      <p class="text-sm text-ebm-text-muted mb-4">醫療 IT 常出現中英夾雜（DICOM、HIPAA、PACS）。Inter + Noto Sans TC 同 font-family 疊加，英文走 Inter、中文 fallback 到 Noto Sans TC，自動混排無違和。</p>
+      <div class="sg-demo">
+        <div class="text-2xl font-bold text-ebm-primary">MobiPACS 支援 DICOM 3.0 標準，並符合 HIPAA 合規要求</div>
+        <div class="text-base text-ebm-text mt-4 leading-relaxed">透過 FDA Class II 認證的 AI 輔助診斷模組（ImageQC），放射師每張 Chest X-ray 能自動檢出 ≥ 95% 的氣胸（pneumothorax）徵象，平均報告產製時間從 12 min 縮短至 3.5 min。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       03. Buttons
+       ============================================ -->
+  <section id="ch-buttons" class="sg-chapter px-12 py-16 border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 03</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Buttons</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        四個 variant（Primary / Secondary / Outline-White / Ghost）× 五個狀態（default / hover / active / disabled / loading），外加三種尺寸。
+      </p>
+    </div>
+
+    <!-- 3.1 Variants -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">3.1 Variants</h3>
+
+      <div class="sg-demo">
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm hover:bg-ebm-cta-hover hover:shadow-ebm-cta hover:-translate-y-px transition-all">
+            Primary — 預約展示
+          </button>
+          <button class="px-6 py-3 rounded-lg border-2 border-ebm-border text-ebm-primary bg-transparent font-semibold text-sm hover:border-ebm-primary transition-colors">
+            Secondary — 聯絡業務
+          </button>
+          <div class="px-6 py-4 rounded-lg bg-ebm-primary">
+            <button class="px-6 py-3 rounded-lg border-2 border-white text-white bg-transparent font-semibold text-sm hover:bg-white hover:text-ebm-primary transition-colors">
+              Outline-White — 下載型錄
+            </button>
+          </div>
+          <button class="px-6 py-3 rounded-lg text-ebm-text-muted font-semibold text-sm hover:bg-ebm-bg hover:text-ebm-primary transition-colors">
+            Ghost — 取消
+          </button>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">&lt;!-- Primary: 主行動（CTA 橘紅） --&gt;</span>
+&lt;button class=<span class="tok-str">"px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm
+               hover:bg-ebm-cta-hover hover:shadow-ebm-cta hover:-translate-y-px
+               transition-all"</span>&gt;預約展示&lt;/button&gt;
+
+<span class="tok-comment">&lt;!-- Secondary: 次行動（透明 + 邊框） --&gt;</span>
+&lt;button class=<span class="tok-str">"px-6 py-3 rounded-lg border-2 border-ebm-border text-ebm-primary
+               font-semibold text-sm hover:border-ebm-primary transition-colors"</span>&gt;
+  聯絡業務
+&lt;/button&gt;
+
+<span class="tok-comment">&lt;!-- Outline-White: Hero 深底上的次行動 --&gt;</span>
+&lt;button class=<span class="tok-str">"px-6 py-3 rounded-lg border-2 border-white text-white bg-transparent
+               font-semibold text-sm hover:bg-white hover:text-ebm-primary
+               transition-colors"</span>&gt;下載型錄&lt;/button&gt;
+
+<span class="tok-comment">&lt;!-- Ghost: 無邊框、最低視覺權重 --&gt;</span>
+&lt;button class=<span class="tok-str">"px-6 py-3 rounded-lg text-ebm-text-muted font-semibold text-sm
+               hover:bg-ebm-bg hover:text-ebm-primary transition-colors"</span>&gt;取消&lt;/button&gt;</pre>
+    </div>
+
+    <!-- 3.2 States -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">3.2 States（Primary 展示）</h3>
+      <div class="sg-demo">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div class="text-center">
+            <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm">Default</button>
+            <div class="text-xs text-ebm-text-muted mt-2">預設</div>
+          </div>
+          <div class="text-center">
+            <button class="px-6 py-3 rounded-lg bg-ebm-cta-hover text-white font-semibold text-sm shadow-ebm-cta -translate-y-px">Hover</button>
+            <div class="text-xs text-ebm-text-muted mt-2">滑鼠懸停</div>
+          </div>
+          <div class="text-center">
+            <button class="px-6 py-3 rounded-lg bg-ebm-cta-hover text-white font-semibold text-sm translate-y-px">Active</button>
+            <div class="text-xs text-ebm-text-muted mt-2">按下</div>
+          </div>
+          <div class="text-center">
+            <button disabled class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm opacity-40 cursor-not-allowed">Disabled</button>
+            <div class="text-xs text-ebm-text-muted mt-2">停用</div>
+          </div>
+          <div class="text-center">
+            <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm cursor-wait flex items-center gap-2 mx-auto">
+              <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="white" stroke-opacity="0.3" stroke-width="3"/><path d="M12 2a10 10 0 0110 10" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+              Loading
+            </button>
+            <div class="text-xs text-ebm-text-muted mt-2">處理中</div>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">&lt;!-- Disabled --&gt;</span>
+&lt;button disabled class=<span class="tok-str">"... opacity-40 cursor-not-allowed"</span>&gt;Disabled&lt;/button&gt;
+
+<span class="tok-comment">&lt;!-- Loading（Vue 範例） --&gt;</span>
+&lt;button :disabled=<span class="tok-str">"loading"</span> class=<span class="tok-str">"... cursor-wait flex items-center gap-2"</span>&gt;
+  &lt;Spinner v-if=<span class="tok-str">"loading"</span> class=<span class="tok-str">"h-4 w-4 animate-spin"</span> /&gt;
+  {{ loading ? '處理中…' : '送出' }}
+&lt;/button&gt;</pre>
+    </div>
+
+    <!-- 3.3 Sizes -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">3.3 Sizes</h3>
+      <div class="sg-demo">
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="px-4 py-2 rounded-md bg-ebm-cta text-white font-semibold text-xs">Small</button>
+          <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm">Medium（預設）</button>
+          <button class="px-8 py-4 rounded-lg bg-ebm-cta text-white font-semibold text-base">Large</button>
+        </div>
+        <div class="text-xs text-ebm-text-muted mt-4">Small 適用表格 action、Medium 為預設、Large 適用 Hero / CTA Section</div>
+      </div>
+    </div>
+
+    <!-- 3.4 With Icon -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">3.4 含圖示按鈕</h3>
+      <div class="sg-demo">
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm flex items-center gap-2">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+            新增產品
+          </button>
+          <button class="px-6 py-3 rounded-lg bg-ebm-primary text-white font-semibold text-sm flex items-center gap-2">
+            下載報價單
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2m-10-4v8m0 0l-3-3m3 3l3-3"/></svg>
+          </button>
+          <button class="h-10 w-10 rounded-lg border border-ebm-border flex items-center justify-center text-ebm-text-muted hover:bg-ebm-bg">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       04-11 Placeholder（下一批填入）
+       ============================================ -->
+  <!-- ============================================
+       04. Form Controls
+       ============================================ -->
+  <section id="ch-forms" class="sg-chapter px-12 py-16 bg-white border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 04</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Form Controls</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        Admin 後台與登入、帳戶、購買流程的基石。每個控件都要考慮 label、helper、error、disabled 四種配對狀態。
+      </p>
+    </div>
+
+    <!-- 4.1 Text Input -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">4.1 Text Input</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">預設高度 40px、圓角 8px、focus 時顯示 accent 色 ring。Label 在上、Helper text 在下。</p>
+
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+          <!-- Default -->
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">使用者帳號 <span class="text-ebm-error">*</span></label>
+            <input type="text" placeholder="ebm_admin" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15 transition-all">
+            <p class="text-xs text-ebm-text-muted mt-1.5">請輸入您的員工帳號或 Email</p>
+          </div>
+
+          <!-- Filled -->
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">使用者帳號</label>
+            <input type="text" value="ebm.wayne.ting1115@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+            <p class="text-xs text-ebm-text-muted mt-1.5">已填入</p>
+          </div>
+
+          <!-- Focus -->
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">使用者帳號（Focus 狀態）</label>
+            <input type="text" value="ebm_admin" style="border-color: #00A1E0; box-shadow: 0 0 0 4px rgba(0, 161, 224, 0.15); outline: none;" class="w-full px-4 py-2.5 rounded-lg text-sm">
+            <p class="text-xs text-ebm-text-muted mt-1.5">使用者正在輸入</p>
+          </div>
+
+          <!-- Error -->
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">使用者帳號</label>
+            <input type="text" value="wayne" class="w-full px-4 py-2.5 rounded-lg border border-ebm-error bg-white text-sm focus:outline-none" style="box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15);">
+            <p class="text-xs text-ebm-error mt-1.5 flex items-center gap-1">
+              <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+              帳號不存在或密碼錯誤
+            </p>
+          </div>
+
+          <!-- Disabled -->
+          <div>
+            <label class="block text-sm font-semibold text-ebm-text-muted mb-1.5">使用者帳號（Disabled）</label>
+            <input type="text" value="read_only_user" disabled class="w-full px-4 py-2.5 rounded-lg border border-ebm-border bg-ebm-bg text-sm text-ebm-text-muted cursor-not-allowed">
+            <p class="text-xs text-ebm-text-muted mt-1.5">系統保留帳號，無法修改</p>
+          </div>
+
+          <!-- With icon prefix -->
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">Email</label>
+            <div class="relative">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ebm-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <input type="email" placeholder="you@hospital.com" class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+            </div>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">&lt;!-- Standard Input with Label + Helper + Error --&gt;</span>
+&lt;div&gt;
+  &lt;label class=<span class="tok-str">"block text-sm font-semibold text-ebm-primary mb-1.5"</span>&gt;
+    使用者帳號 &lt;span class=<span class="tok-str">"text-ebm-error"</span>&gt;*&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;input type=<span class="tok-str">"text"</span> placeholder=<span class="tok-str">"ebm_admin"</span>
+    class=<span class="tok-str">"w-full px-4 py-2.5 rounded-lg border border-ebm-border bg-white text-sm
+           focus:outline-none focus:border-ebm-accent focus:ring-4
+           focus:ring-ebm-accent/15 transition-all"</span>&gt;
+  &lt;p class=<span class="tok-str">"text-xs text-ebm-text-muted mt-1.5"</span>&gt;請輸入您的員工帳號或 Email&lt;/p&gt;
+&lt;/div&gt;
+
+<span class="tok-comment">&lt;!-- Error state (Vue 3 範例) --&gt;</span>
+&lt;input
+  :class=<span class="tok-str">"[ 'w-full px-4 py-2.5 rounded-lg border bg-white text-sm focus:outline-none',
+           errors.userID ? 'border-ebm-error' : 'border-ebm-border focus:border-ebm-accent' ]"</span>
+  v-model=<span class="tok-str">"form.userID"</span>&gt;</pre>
+    </div>
+
+    <!-- 4.2 Password Input -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">4.2 Password Input（含顯示切換）</h3>
+      <div class="sg-demo max-w-md">
+        <label class="block text-sm font-semibold text-ebm-primary mb-1.5">密碼 <span class="text-ebm-error">*</span></label>
+        <div class="relative">
+          <input type="password" value="••••••••••" class="w-full px-4 py-2.5 pr-10 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+          <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-ebm-text-muted hover:text-ebm-primary">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </button>
+        </div>
+        <p class="text-xs text-ebm-text-muted mt-1.5">至少 8 字元，包含大小寫與數字</p>
+      </div>
+    </div>
+
+    <!-- 4.3 Textarea -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">4.3 Textarea</h3>
+      <div class="sg-demo max-w-2xl">
+        <label class="block text-sm font-semibold text-ebm-primary mb-1.5">訂單備註</label>
+        <textarea rows="4" placeholder="請輸入特殊指示，例如安裝地點、發票抬頭、聯絡窗口..." class="w-full px-4 py-2.5 rounded-lg border border-ebm-border bg-white text-sm resize-y focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15"></textarea>
+        <div class="flex justify-between mt-1.5">
+          <p class="text-xs text-ebm-text-muted">可輸入最多 500 字元</p>
+          <p class="text-xs text-ebm-text-muted font-mono">0 / 500</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.4 Select -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">4.4 Select / Dropdown</h3>
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl">
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">產品線</label>
+            <div class="relative">
+              <select class="w-full appearance-none px-4 py-2.5 pr-10 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+                <option>請選擇產品線</option>
+                <option>MobiPACS</option>
+                <option>ImageQC</option>
+                <option selected>AgileRIS</option>
+                <option>EPS Pi</option>
+                <option>Camera Pi</option>
+                <option>ExCD</option>
+              </select>
+              <svg class="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ebm-text-muted pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-ebm-primary mb-1.5">授權類型</label>
+            <div class="relative">
+              <select class="w-full appearance-none px-4 py-2.5 pr-10 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+                <option>Buyout License（買斷）</option>
+                <option>Day License 90 天</option>
+                <option>Day License 365 天</option>
+              </select>
+              <svg class="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ebm-text-muted pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.5 Checkbox / Radio / Switch -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">4.5 Checkbox / Radio / Switch</h3>
+
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Checkbox group -->
+          <div>
+            <div class="text-sm font-semibold text-ebm-primary mb-3">關心的核心需求（可複選）</div>
+            <div class="space-y-2.5">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" checked class="h-4 w-4 rounded accent-ebm-accent"><span class="text-sm">行動查閱</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" checked class="h-4 w-4 rounded accent-ebm-accent"><span class="text-sm">影像品管（ImageQC）</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent"><span class="text-sm">AI 輔助診斷</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent"><span class="text-sm">雲端備份</span></label>
+              <label class="flex items-center gap-2.5 cursor-not-allowed opacity-50"><input type="checkbox" disabled class="h-4 w-4 rounded"><span class="text-sm">雲端 AI（即將推出）</span></label>
+            </div>
+          </div>
+
+          <!-- Radio group -->
+          <div>
+            <div class="text-sm font-semibold text-ebm-primary mb-3">機構類型</div>
+            <div class="space-y-2.5">
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="org" class="h-4 w-4 accent-ebm-accent"><span class="text-sm">醫學中心</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="org" checked class="h-4 w-4 accent-ebm-accent"><span class="text-sm">區域醫院</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="org" class="h-4 w-4 accent-ebm-accent"><span class="text-sm">地區醫院</span></label>
+              <label class="flex items-center gap-2.5 cursor-pointer"><input type="radio" name="org" class="h-4 w-4 accent-ebm-accent"><span class="text-sm">診所</span></label>
+            </div>
+          </div>
+
+          <!-- Switch -->
+          <div>
+            <div class="text-sm font-semibold text-ebm-primary mb-3">進階設定</div>
+            <div class="space-y-3">
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-sm">啟用 Day License</span>
+                <span class="relative inline-block w-10 h-6 rounded-full" style="background:#00A1E0">
+                  <input type="checkbox" checked class="sr-only peer">
+                  <span class="absolute top-1 left-5 h-4 w-4 rounded-full bg-white shadow transition-all"></span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between cursor-pointer">
+                <span class="text-sm">自動續約提醒</span>
+                <span class="relative inline-block w-10 h-6 rounded-full bg-ebm-border">
+                  <input type="checkbox" class="sr-only peer">
+                  <span class="absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow transition-all"></span>
+                </span>
+              </label>
+              <label class="flex items-center justify-between cursor-pointer opacity-50">
+                <span class="text-sm">API 存取（Admin Only）</span>
+                <span class="relative inline-block w-10 h-6 rounded-full bg-ebm-border">
+                  <input type="checkbox" disabled class="sr-only peer">
+                  <span class="absolute top-1 left-1 h-4 w-4 rounded-full bg-white shadow"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">&lt;!-- Checkbox（用 accent-ebm-accent 讓原生勾選框跟品牌色） --&gt;</span>
+&lt;label class=<span class="tok-str">"flex items-center gap-2.5 cursor-pointer"</span>&gt;
+  &lt;input type=<span class="tok-str">"checkbox"</span> v-model=<span class="tok-str">"form.needs.mobile"</span>
+    class=<span class="tok-str">"h-4 w-4 rounded accent-ebm-accent"</span>&gt;
+  &lt;span class=<span class="tok-str">"text-sm"</span>&gt;行動查閱&lt;/span&gt;
+&lt;/label&gt;
+
+<span class="tok-comment">&lt;!-- Switch (Tailwind + peer)，建議抽成 &lt;EbmSwitch v-model /&gt; --&gt;</span>
+&lt;label class=<span class="tok-str">"flex items-center gap-3 cursor-pointer"</span>&gt;
+  &lt;span class=<span class="tok-str">"relative w-10 h-6 rounded-full transition-colors"</span>
+        :class=<span class="tok-str">"value ? 'bg-ebm-accent' : 'bg-ebm-border'"</span>&gt;
+    &lt;input type=<span class="tok-str">"checkbox"</span> v-model=<span class="tok-str">"value"</span> class=<span class="tok-str">"sr-only peer"</span>&gt;
+    &lt;span class=<span class="tok-str">"absolute top-1 h-4 w-4 rounded-full bg-white shadow transition-all"</span>
+          :class=<span class="tok-str">"value ? 'left-5' : 'left-1'"</span>&gt;&lt;/span&gt;
+  &lt;/span&gt;
+  &lt;span class=<span class="tok-str">"text-sm"</span>&gt;啟用 Day License&lt;/span&gt;
+&lt;/label&gt;</pre>
+    </div>
+
+    <!-- 4.6 完整登入表單範例 -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">4.6 實戰：登入表單（對應 API LoginRequest）</h3>
+      <p class="text-sm text-ebm-text-muted mb-4">對應 <code class="sg-token-pill">POST /api/auth/login</code>，schema 為 <code class="sg-token-pill">{UserID, Password}</code>。</p>
+      <div class="sg-demo flex justify-center">
+        <div class="bg-white rounded-xl border border-ebm-border p-8 w-full max-w-md shadow-ebm">
+          <div class="text-center mb-6">
+            <div class="text-2xl font-extrabold text-ebm-primary">EBM Technologies</div>
+            <div class="text-sm text-ebm-text-muted mt-1">電子商務管理平台</div>
+          </div>
+          <form class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-ebm-primary mb-1.5">使用者帳號</label>
+              <input type="text" placeholder="ebm_admin" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+            </div>
+            <div>
+              <div class="flex justify-between mb-1.5">
+                <label class="text-sm font-semibold text-ebm-primary">密碼</label>
+                <a href="#" class="text-xs text-ebm-accent hover:underline">忘記密碼？</a>
+              </div>
+              <input type="password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+            </div>
+            <label class="flex items-center gap-2"><input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent"><span class="text-sm text-ebm-text-muted">保持登入</span></label>
+            <button type="submit" class="w-full px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm hover:bg-ebm-cta-hover transition-colors">登入</button>
+          </form>
+          <div class="text-center text-xs text-ebm-text-muted mt-6 pt-6 border-t border-ebm-border">
+            還沒有帳號？<a href="#" class="text-ebm-accent hover:underline">申請註冊</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       05. Cards
+       ============================================ -->
+  <section id="ch-cards" class="sg-chapter px-12 py-16 border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 05</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Cards</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        卡片是資訊的基本單位。EBM 卡片統一使用 <span class="sg-token-pill">rounded-xl</span>、<span class="sg-token-pill">shadow-ebm</span>、<span class="sg-token-pill">border-ebm-border</span>，hover 時以 <span class="sg-token-pill">shadow-ebm-hover</span> + <span class="sg-token-pill">-translate-y-px</span> 產生浮起感。
+      </p>
+    </div>
+
+    <!-- 5.1 Pillar Card (四大賣點) -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">5.1 Pillar Card — 四大賣點（AgileRIS）</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">四色變體對應四大訴求：時間自由（藍）· 地點自由（綠）· 零學習曲線（橘）· 效率倍增（紫）。</p>
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:shadow-ebm-hover hover:-translate-y-0.5 hover:border-transparent transition-all cursor-pointer">
+            <div class="h-14 w-14 rounded-xl flex items-center justify-center text-3xl mb-5" style="background:#E0F2FE; color:#00A1E0">⏰</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-2">時間自由</h4>
+            <p class="text-sm text-ebm-text-muted leading-relaxed">雲端架構不受時間限制，24 小時隨時存取報告與影像資料。</p>
+          </div>
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:shadow-ebm-hover hover:-translate-y-0.5 hover:border-transparent transition-all cursor-pointer">
+            <div class="h-14 w-14 rounded-xl flex items-center justify-center text-3xl mb-5" style="background:#DCFCE7; color:#22C55E">📍</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-2">地點自由</h4>
+            <p class="text-sm text-ebm-text-muted leading-relaxed">任何裝置、任何地點都能無縫接軌工作，行動辦公不中斷。</p>
+          </div>
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:shadow-ebm-hover hover:-translate-y-0.5 hover:border-transparent transition-all cursor-pointer">
+            <div class="h-14 w-14 rounded-xl flex items-center justify-center text-3xl mb-5" style="background:#FFEDD5; color:#F76E11">🎯</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-2">零學習曲線</h4>
+            <p class="text-sm text-ebm-text-muted leading-relaxed">直覺化介面設計，放射師即學即用，無需冗長訓練課程。</p>
+          </div>
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:shadow-ebm-hover hover:-translate-y-0.5 hover:border-transparent transition-all cursor-pointer">
+            <div class="h-14 w-14 rounded-xl flex items-center justify-center text-3xl mb-5" style="background:#EDE9FE; color:#6B46C1">⚡</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-2">效率倍增</h4>
+            <p class="text-sm text-ebm-text-muted leading-relaxed">智能工作流程自動化，報告產製速度較傳統系統提升 70%。</p>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code">&lt;div class=<span class="tok-str">"bg-white rounded-xl border border-ebm-border p-8
+             hover:shadow-ebm-hover hover:-translate-y-0.5 hover:border-transparent
+             transition-all cursor-pointer"</span>&gt;
+  &lt;div class=<span class="tok-str">"h-14 w-14 rounded-xl flex items-center justify-center text-3xl mb-5"</span>
+       style=<span class="tok-str">"background:#E0F2FE; color:#00A1E0"</span>&gt;⏰&lt;/div&gt;
+  &lt;h4 class=<span class="tok-str">"text-xl font-bold text-ebm-primary mb-2"</span>&gt;時間自由&lt;/h4&gt;
+  &lt;p class=<span class="tok-str">"text-sm text-ebm-text-muted leading-relaxed"</span>&gt;
+    雲端架構不受時間限制，24 小時隨時存取報告與影像資料。
+  &lt;/p&gt;
+&lt;/div&gt;</pre>
+    </div>
+
+    <!-- 5.2 Product Card (六產品) -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">5.2 Product Card — 六產品型錄</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">Logo 方塊使用 <span class="sg-token-pill">bg-ebm-gradient-accent</span> 產生醫療藍漸層，勾選 feature 用 success 綠。Hover 邊框換成 accent 色，強調互動。</p>
+      <div class="sg-demo sg-demo-muted">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- MobiPACS -->
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:border-ebm-accent hover:shadow-ebm-hover hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="h-16 w-16 rounded-xl flex items-center justify-center text-white font-extrabold text-xl mb-5 bg-ebm-gradient-accent">MP</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-1">MobiPACS</h4>
+            <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-4">Medical Imaging Storage</div>
+            <ul class="space-y-1.5 mb-6">
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>行動優先設計</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>DICOM 標準相容</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>HIPAA 合規</li>
+            </ul>
+            <a href="#" class="text-sm font-semibold text-ebm-accent hover:gap-2 flex items-center gap-1 transition-all">了解更多 →</a>
+          </div>
+          <!-- ImageQC -->
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:border-ebm-accent hover:shadow-ebm-hover hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="h-16 w-16 rounded-xl flex items-center justify-center text-white font-extrabold text-xl mb-5 bg-ebm-gradient-accent">QC</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-1">ImageQC</h4>
+            <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-4">Quality Control</div>
+            <ul class="space-y-1.5 mb-6">
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>自動化品管</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>即時異常告警</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>FDA Class II</li>
+            </ul>
+            <a href="#" class="text-sm font-semibold text-ebm-accent hover:gap-2 flex items-center gap-1 transition-all">了解更多 →</a>
+          </div>
+          <!-- AgileRIS with Featured badge -->
+          <div class="bg-white rounded-xl border-2 border-ebm-accent p-8 hover:shadow-ebm-hover hover:-translate-y-0.5 transition-all cursor-pointer relative">
+            <div class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-ebm-cta text-white text-xs font-bold uppercase tracking-wider">熱門</div>
+            <div class="h-16 w-16 rounded-xl flex items-center justify-center text-white font-extrabold text-xl mb-5 bg-ebm-gradient-accent">AR</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-1">AgileRIS</h4>
+            <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-4">Radiology Information System</div>
+            <ul class="space-y-1.5 mb-6">
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>雲原生架構</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>零學習曲線</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>彈性擴充</li>
+            </ul>
+            <a href="#" class="text-sm font-semibold text-ebm-accent hover:gap-2 flex items-center gap-1 transition-all">了解更多 →</a>
+          </div>
+          <!-- EPS Pi -->
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:border-ebm-accent hover:shadow-ebm-hover hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="h-16 w-16 rounded-xl flex items-center justify-center text-white font-extrabold text-xl mb-5 bg-ebm-gradient-accent">EP</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-1">EPS Pi</h4>
+            <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-4">Interactive Quote Navigator</div>
+            <ul class="space-y-1.5 mb-6">
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>引導式問答</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>精準報價</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>業務效率提升</li>
+            </ul>
+            <a href="#" class="text-sm font-semibold text-ebm-accent hover:gap-2 flex items-center gap-1 transition-all">了解更多 →</a>
+          </div>
+          <!-- Camera Pi -->
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:border-ebm-accent hover:shadow-ebm-hover hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="h-16 w-16 rounded-xl flex items-center justify-center text-white font-extrabold text-xl mb-5 bg-ebm-gradient-accent">CP</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-1">Camera Pi</h4>
+            <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-4">Medical Imaging Capture</div>
+            <ul class="space-y-1.5 mb-6">
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>智慧影像擷取</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>無縫整合</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>高解析輸出</li>
+            </ul>
+            <a href="#" class="text-sm font-semibold text-ebm-accent hover:gap-2 flex items-center gap-1 transition-all">了解更多 →</a>
+          </div>
+          <!-- ExCD -->
+          <div class="bg-white rounded-xl border border-ebm-border p-8 hover:border-ebm-accent hover:shadow-ebm-hover hover:-translate-y-0.5 transition-all cursor-pointer">
+            <div class="h-16 w-16 rounded-xl flex items-center justify-center text-white font-extrabold text-xl mb-5 bg-ebm-gradient-accent">EX</div>
+            <h4 class="text-xl font-bold text-ebm-primary mb-1">ExCD</h4>
+            <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-4">Clinical Document Management</div>
+            <ul class="space-y-1.5 mb-6">
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>企業級安全</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>完整合規</li>
+              <li class="text-sm flex items-center gap-2"><span class="text-ebm-success font-bold">✓</span>全文檢索</li>
+            </ul>
+            <a href="#" class="text-sm font-semibold text-ebm-accent hover:gap-2 flex items-center gap-1 transition-all">了解更多 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.3 Stat Card -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">5.3 Stat Card — 數據佐證</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">放在深底 Section 上，數字用 accent 色突顯，創造「我們真的做出成果」的視覺衝擊。</p>
+      <div class="sg-demo sg-demo-dark">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div>
+            <div class="text-5xl font-black text-ebm-accent mb-2">70%</div>
+            <div class="text-sm text-white/70">報告產製時間縮短</div>
+          </div>
+          <div>
+            <div class="text-5xl font-black text-ebm-accent mb-2">200+</div>
+            <div class="text-sm text-white/70">醫療院所採用</div>
+          </div>
+          <div>
+            <div class="text-5xl font-black text-ebm-accent mb-2">99.9%</div>
+            <div class="text-sm text-white/70">系統穩定運行</div>
+          </div>
+          <div>
+            <div class="text-5xl font-black text-ebm-accent mb-2">24/7</div>
+            <div class="text-sm text-white/70">全年無休支援</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.4 Info Card -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">5.4 Info Card — 通用訊息卡</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">適用於 Dashboard、訂單摘要、使用者摘要等。左邊一條色條帶出語意。</p>
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-ebm-border overflow-hidden flex">
+            <div class="w-1.5 bg-ebm-accent"></div>
+            <div class="p-5 flex-1">
+              <div class="flex justify-between items-start mb-2">
+                <div class="text-sm font-semibold text-ebm-primary">訂單 #00010605</div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D">已付款</span>
+              </div>
+              <div class="text-xs text-ebm-text-muted mb-3">2026-04-08 · PROD001 EBM PACS</div>
+              <div class="text-2xl font-bold text-ebm-primary">NT$ 280,000</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-ebm-border overflow-hidden flex">
+            <div class="w-1.5 bg-ebm-cta"></div>
+            <div class="p-5 flex-1">
+              <div class="flex justify-between items-start mb-2">
+                <div class="text-sm font-semibold text-ebm-primary">待處理訂單</div>
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium" style="background:#FFEDD5; color:#9A3412">待審核</span>
+              </div>
+              <div class="text-xs text-ebm-text-muted mb-3">訂單編號：#00010608</div>
+              <div class="text-2xl font-bold text-ebm-primary">NT$ 165,000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       06. Navigation
+       ============================================ -->
+  <section id="ch-navigation" class="sg-chapter px-12 py-16 bg-white border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 06</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Navigation</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        導航系統。其中 <strong>Step Indicator 是 EPS Pi（IPQN）的核心元件</strong> — 引導式報價流程的視覺主軸。
+      </p>
+    </div>
+
+    <!-- 6.1 Main Nav -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">6.1 Main Navigation</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">Sticky 頂部導航，右側放主 CTA。分前台（客戶）與後台（Admin）兩套。</p>
+      <div class="sg-demo p-0 overflow-hidden">
+        <!-- 前台 nav -->
+        <nav class="bg-white border-b border-ebm-border px-6 py-4">
+          <div class="flex justify-between items-center">
+            <div class="text-xl font-extrabold text-ebm-primary tracking-tight">EBM Technologies</div>
+            <div class="flex gap-8 items-center">
+              <a href="#" class="text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">產品</a>
+              <a href="#" class="text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">解決方案</a>
+              <a href="#" class="text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">客戶案例</a>
+              <a href="#" class="text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">資源</a>
+              <button class="px-5 py-2 rounded-lg bg-ebm-cta text-white font-semibold text-sm hover:bg-ebm-cta-hover">預約展示</button>
+            </div>
+          </div>
+        </nav>
+        <!-- 後台 nav（深底） -->
+        <nav class="bg-ebm-primary text-white px-6 py-3 border-t-4 border-ebm-cta">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-8">
+              <div class="text-lg font-bold">EBM · Admin</div>
+              <a href="#" class="text-sm text-white/70 hover:text-white border-b-2 border-transparent hover:border-ebm-cta pb-1">儀表板</a>
+              <a href="#" class="text-sm text-white border-b-2 border-ebm-cta pb-1">產品管理</a>
+              <a href="#" class="text-sm text-white/70 hover:text-white border-b-2 border-transparent hover:border-ebm-cta pb-1">訂單</a>
+              <a href="#" class="text-sm text-white/70 hover:text-white border-b-2 border-transparent hover:border-ebm-cta pb-1">Dongle</a>
+              <a href="#" class="text-sm text-white/70 hover:text-white border-b-2 border-transparent hover:border-ebm-cta pb-1">使用者</a>
+            </div>
+            <div class="flex items-center gap-4">
+              <span class="text-xs text-white/50">vivi (Vivi)</span>
+              <div class="h-8 w-8 rounded-full bg-ebm-accent flex items-center justify-center text-sm font-bold">V</div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- 6.2 Breadcrumb -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">6.2 Breadcrumb</h3>
+      <div class="sg-demo">
+        <nav class="flex items-center gap-2 text-sm">
+          <a href="#" class="text-ebm-text-muted hover:text-ebm-primary">首頁</a>
+          <span class="text-ebm-border">/</span>
+          <a href="#" class="text-ebm-text-muted hover:text-ebm-primary">產品管理</a>
+          <span class="text-ebm-border">/</span>
+          <a href="#" class="text-ebm-text-muted hover:text-ebm-primary">MobiPACS</a>
+          <span class="text-ebm-border">/</span>
+          <span class="text-ebm-primary font-semibold">模組設定</span>
+        </nav>
+      </div>
+<pre class="sg-code">&lt;nav class=<span class="tok-str">"flex items-center gap-2 text-sm"</span>&gt;
+  &lt;a href=<span class="tok-str">"/admin"</span> class=<span class="tok-str">"text-ebm-text-muted hover:text-ebm-primary"</span>&gt;首頁&lt;/a&gt;
+  &lt;span class=<span class="tok-str">"text-ebm-border"</span>&gt;/&lt;/span&gt;
+  &lt;a href=<span class="tok-str">"/admin/products"</span> class=<span class="tok-str">"text-ebm-text-muted hover:text-ebm-primary"</span>&gt;產品管理&lt;/a&gt;
+  &lt;span class=<span class="tok-str">"text-ebm-border"</span>&gt;/&lt;/span&gt;
+  &lt;span class=<span class="tok-str">"text-ebm-primary font-semibold"</span>&gt;{{ currentPage }}&lt;/span&gt;
+&lt;/nav&gt;</pre>
+    </div>
+
+    <!-- 6.3 Tabs -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">6.3 Tabs</h3>
+      <div class="sg-demo">
+        <div class="border-b border-ebm-border mb-6">
+          <div class="flex gap-8">
+            <button class="py-3 text-sm font-semibold text-ebm-primary border-b-2 border-ebm-cta -mb-px">產品資訊</button>
+            <button class="py-3 text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">模組設定</button>
+            <button class="py-3 text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">價格設定</button>
+            <button class="py-3 text-sm font-medium text-ebm-text-muted hover:text-ebm-primary">授權規則</button>
+            <button class="py-3 text-sm font-medium text-ebm-text-muted hover:text-ebm-primary flex items-center gap-1.5">
+              訂單記錄
+              <span class="px-1.5 py-0.5 rounded-full bg-ebm-bg text-xs font-bold text-ebm-text-muted">12</span>
+            </button>
+          </div>
+        </div>
+        <div class="text-sm text-ebm-text-muted">當前選中：<strong class="text-ebm-primary">產品資訊</strong> 分頁的內容會顯示在這裡。</div>
+      </div>
+    </div>
+
+    <!-- 6.4 Step Indicator (IPQN) -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">
+        6.4 Step Indicator
+        <span class="ml-2 px-2 py-0.5 rounded-full text-xs font-bold bg-ebm-cta text-white">⭐ IPQN 核心</span>
+      </h3>
+      <p class="text-sm text-ebm-text-muted mb-6">
+        EPS Pi 引導式報價的視覺主軸。三種狀態：<strong>已完成 ✓</strong>、<strong>進行中</strong>、<strong>未開始</strong>。支援「回到前一步」點擊。
+      </p>
+
+      <!-- Horizontal step indicator -->
+      <div class="sg-demo">
+        <div class="flex items-start justify-between max-w-3xl mx-auto">
+          <!-- Step 1 completed -->
+          <div class="flex flex-col items-center flex-1">
+            <div class="h-10 w-10 rounded-full flex items-center justify-center font-bold text-white bg-ebm-success">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div class="text-sm font-semibold text-ebm-primary mt-3">機構類型</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">區域醫院</div>
+          </div>
+          <!-- Line -->
+          <div class="flex-1 h-0.5 bg-ebm-success mt-5 mx-2"></div>
+          <!-- Step 2 completed -->
+          <div class="flex flex-col items-center flex-1">
+            <div class="h-10 w-10 rounded-full flex items-center justify-center font-bold text-white bg-ebm-success">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div class="text-sm font-semibold text-ebm-primary mt-3">現有系統</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">已有（欲更換）</div>
+          </div>
+          <!-- Line -->
+          <div class="flex-1 h-0.5 bg-ebm-success mt-5 mx-2"></div>
+          <!-- Step 3 active -->
+          <div class="flex flex-col items-center flex-1">
+            <div class="h-10 w-10 rounded-full flex items-center justify-center font-bold text-white bg-ebm-cta" style="box-shadow: 0 0 0 4px rgba(247,110,17,0.2)">3</div>
+            <div class="text-sm font-semibold text-ebm-primary mt-3">核心需求</div>
+            <div class="text-xs text-ebm-cta font-semibold mt-0.5">● 進行中</div>
+          </div>
+          <!-- Line -->
+          <div class="flex-1 h-0.5 bg-ebm-border mt-5 mx-2"></div>
+          <!-- Step 4 upcoming -->
+          <div class="flex flex-col items-center flex-1">
+            <div class="h-10 w-10 rounded-full flex items-center justify-center font-bold bg-ebm-bg border-2 border-ebm-border text-ebm-text-muted">4</div>
+            <div class="text-sm font-medium text-ebm-text-muted mt-3">檢視方案</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">待完成</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vertical step indicator (for sidebar) -->
+      <div class="mt-6">
+        <h4 class="text-base font-semibold text-ebm-primary mb-3">6.4.2 垂直版本（適用側邊欄）</h4>
+        <div class="sg-demo">
+          <div class="max-w-sm">
+            <div class="flex items-start gap-4 pb-6 relative">
+              <div class="absolute left-5 top-10 bottom-0 w-0.5 bg-ebm-success"></div>
+              <div class="h-10 w-10 rounded-full bg-ebm-success flex items-center justify-center flex-shrink-0 relative z-10">
+                <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <div class="text-sm font-semibold text-ebm-primary">步驟 1 · 機構類型</div>
+                <div class="text-xs text-ebm-text-muted mt-0.5">已選：區域醫院</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 pb-6 relative">
+              <div class="absolute left-5 top-10 bottom-0 w-0.5 bg-ebm-border"></div>
+              <div class="h-10 w-10 rounded-full bg-ebm-cta flex items-center justify-center text-white font-bold flex-shrink-0 relative z-10" style="box-shadow: 0 0 0 4px rgba(247,110,17,0.2)">2</div>
+              <div>
+                <div class="text-sm font-semibold text-ebm-primary">步驟 2 · 現有系統</div>
+                <div class="text-xs text-ebm-cta mt-0.5 font-semibold">● 進行中</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 pb-6 relative">
+              <div class="absolute left-5 top-10 bottom-0 w-0.5 bg-ebm-border"></div>
+              <div class="h-10 w-10 rounded-full bg-ebm-bg border-2 border-ebm-border flex items-center justify-center text-ebm-text-muted font-bold flex-shrink-0 relative z-10">3</div>
+              <div>
+                <div class="text-sm font-medium text-ebm-text-muted">步驟 3 · 核心需求</div>
+                <div class="text-xs text-ebm-text-muted mt-0.5">待完成</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="h-10 w-10 rounded-full bg-ebm-bg border-2 border-ebm-border flex items-center justify-center text-ebm-text-muted font-bold flex-shrink-0 relative z-10">4</div>
+              <div>
+                <div class="text-sm font-medium text-ebm-text-muted">步驟 4 · 檢視方案</div>
+                <div class="text-xs text-ebm-text-muted mt-0.5">待完成</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">&lt;!-- Vue 3 &lt;EbmStepIndicator :steps="..." :current="2" /&gt; 的建議 props --&gt;</span>
+interface Step {
+  id: string | number
+  title: string           <span class="tok-comment">// "機構類型"</span>
+  description?: string    <span class="tok-comment">// "區域醫院" 或 "待完成"</span>
+  status: 'completed' | 'active' | 'upcoming'
+  clickable?: boolean     <span class="tok-comment">// 已完成步驟允許點擊返回</span>
+}
+
+<span class="tok-comment">// 三種狀態對應三組 class</span>
+const statusClass = {
+  completed: 'bg-ebm-success text-white',
+  active:    'bg-ebm-cta text-white shadow-[0_0_0_4px_rgba(247,110,17,0.2)]',
+  upcoming:  'bg-ebm-bg border-2 border-ebm-border text-ebm-text-muted',
+}</pre>
+    </div>
+
+    <!-- 6.5 Pagination -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">6.5 Pagination</h3>
+      <div class="sg-demo">
+        <div class="flex items-center justify-between">
+          <div class="text-sm text-ebm-text-muted">顯示 <strong class="text-ebm-primary">1-20</strong> / 共 <strong class="text-ebm-primary">128</strong> 筆</div>
+          <div class="flex items-center gap-1">
+            <button class="h-9 px-3 rounded-md border border-ebm-border text-sm text-ebm-text-muted hover:border-ebm-primary hover:text-ebm-primary disabled:opacity-40 disabled:cursor-not-allowed" disabled>‹ 上一頁</button>
+            <button class="h-9 w-9 rounded-md bg-ebm-primary text-white text-sm font-semibold">1</button>
+            <button class="h-9 w-9 rounded-md text-sm text-ebm-text-muted hover:bg-ebm-bg">2</button>
+            <button class="h-9 w-9 rounded-md text-sm text-ebm-text-muted hover:bg-ebm-bg">3</button>
+            <button class="h-9 w-9 rounded-md text-sm text-ebm-text-muted hover:bg-ebm-bg">4</button>
+            <span class="text-ebm-text-muted px-1">...</span>
+            <button class="h-9 w-9 rounded-md text-sm text-ebm-text-muted hover:bg-ebm-bg">7</button>
+            <button class="h-9 px-3 rounded-md border border-ebm-border text-sm text-ebm-primary hover:border-ebm-primary">下一頁 ›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       07. Feedback
+       ============================================ -->
+  <section id="ch-feedback" class="sg-chapter px-12 py-16 border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 07</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Feedback</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        告訴用戶「發生了什麼」。四種語意色統一貫徹：<span class="text-ebm-success font-semibold">成功綠</span> · <span class="text-ebm-warning font-semibold">警告黃</span> · <span class="text-ebm-error font-semibold">錯誤紅</span> · <span class="text-ebm-info font-semibold">資訊藍</span>。
+      </p>
+    </div>
+
+    <!-- 7.1 Alerts -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">7.1 Alert — 頁面內通知</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">放在區塊內，提供上下文感知的訊息。</p>
+      <div class="sg-demo space-y-3">
+        <div class="flex gap-3 p-4 rounded-lg border" style="background:#F0FDF4; border-color:#86EFAC">
+          <svg class="h-5 w-5 flex-shrink-0 mt-0.5" fill="#22C55E" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          <div class="flex-1">
+            <div class="font-semibold text-sm" style="color:#15803D">訂單建立成功</div>
+            <div class="text-sm mt-0.5" style="color:#166534">訂單編號 #00010608 已送出，預計 2 個工作天內處理完成。</div>
+          </div>
+          <button class="text-ebm-text-muted hover:text-ebm-primary">✕</button>
+        </div>
+
+        <div class="flex gap-3 p-4 rounded-lg border" style="background:#FFFBEB; border-color:#FCD34D">
+          <svg class="h-5 w-5 flex-shrink-0 mt-0.5" fill="#F59E0B" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <div class="flex-1">
+            <div class="font-semibold text-sm" style="color:#92400E">Day License 將於 14 天後到期</div>
+            <div class="text-sm mt-0.5" style="color:#78350F">Dongle #8000001 的 90 天試用將於 2026-05-01 結束，建議儘快續約或升級 Buyout License。</div>
+          </div>
+          <button class="text-ebm-text-muted hover:text-ebm-primary">✕</button>
+        </div>
+
+        <div class="flex gap-3 p-4 rounded-lg border" style="background:#FEF2F2; border-color:#FCA5A5">
+          <svg class="h-5 w-5 flex-shrink-0 mt-0.5" fill="#EF4444" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <div class="flex-1">
+            <div class="font-semibold text-sm" style="color:#991B1B">儲存失敗</div>
+            <div class="text-sm mt-0.5" style="color:#7F1D1D">Module <code class="font-mono">SI004</code> 的價格公式不合法，請檢查 <code class="font-mono">PriceFormular</code> 欄位。</div>
+          </div>
+          <button class="text-ebm-text-muted hover:text-ebm-primary">✕</button>
+        </div>
+
+        <div class="flex gap-3 p-4 rounded-lg border" style="background:#EFF6FF; border-color:#93C5FD">
+          <svg class="h-5 w-5 flex-shrink-0 mt-0.5" fill="#3B82F6" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+          <div class="flex-1">
+            <div class="font-semibold text-sm" style="color:#1E40AF">系統維護通知</div>
+            <div class="text-sm mt-0.5" style="color:#1E3A8A">EBMECAPI v2 預計 2026-05-15 凌晨 02:00-04:00 進行升級，屆時後台將暫停服務 2 小時。</div>
+          </div>
+          <button class="text-ebm-text-muted hover:text-ebm-primary">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7.2 Toast -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">7.2 Toast — 浮動短訊</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">右下角浮出，3-5 秒自動消失。用於非阻塞性回饋（儲存成功、複製完成）。</p>
+      <div class="sg-demo" style="min-height: 160px; background: linear-gradient(135deg, #F8FAFC 0%, #E0F2FE 100%); position: relative;">
+        <div class="text-center text-ebm-text-muted text-sm py-16">（模擬畫面，Toast 出現在右下角 ↘︎）</div>
+        <div class="absolute bottom-4 right-4 space-y-2">
+          <div class="flex items-center gap-3 px-4 py-3 bg-white rounded-lg shadow-ebm-hover border border-ebm-border min-w-[280px]">
+            <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+              <svg class="h-4 w-4 text-ebm-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-semibold text-ebm-primary">已儲存</div>
+              <div class="text-xs text-ebm-text-muted">產品資訊已更新</div>
+            </div>
+            <button class="text-ebm-text-muted hover:text-ebm-primary text-xs">✕</button>
+          </div>
+          <div class="flex items-center gap-3 px-4 py-3 bg-white rounded-lg shadow-ebm-hover border border-ebm-border min-w-[280px]">
+            <div class="h-8 w-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:#FEE2E2">
+              <svg class="h-4 w-4" fill="#EF4444" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="text-sm font-semibold text-ebm-primary">網路錯誤</div>
+              <div class="text-xs text-ebm-text-muted">請檢查連線後重試</div>
+            </div>
+            <button class="text-ebm-text-muted hover:text-ebm-primary text-xs">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7.3 Badge / Tag / Status pill -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">7.3 Badge / Tag / Status Pill</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">表格內、卡片上、nav 旁的小標識。</p>
+      <div class="sg-demo space-y-5">
+        <div>
+          <div class="text-sm font-semibold text-ebm-primary mb-2">訂單狀態（對應 ChangeOrderStatusRequest）</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#E0F2FE; color:#0369A1">待確認</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#FFEDD5; color:#9A3412">處理中</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D">已完成</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#FEE2E2; color:#991B1B">已取消</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#F1F5F9; color:#475569">已退款</span>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-ebm-primary mb-2">Dongle 狀態</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DBEAFE; color:#1E40AF">在購物車</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D">已售出</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#FFEDD5; color:#9A3412">試用中</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#FEE2E2; color:#991B1B">已停用</span>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-ebm-primary mb-2">技術標籤（Tag）</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-ebm-bg border border-ebm-border text-ebm-text">DICOM 3.0</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-ebm-bg border border-ebm-border text-ebm-text">HIPAA</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-ebm-bg border border-ebm-border text-ebm-text">ISO 27001</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-mono bg-ebm-bg border border-ebm-border text-ebm-text">FDA Class II</span>
+            <button class="px-2 py-0.5 rounded-md text-xs bg-white border border-dashed border-ebm-border text-ebm-text-muted hover:border-ebm-accent hover:text-ebm-accent">+ 新增</button>
+          </div>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-ebm-primary mb-2">帶圓點 Badge</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D"><span class="h-1.5 w-1.5 rounded-full bg-ebm-success"></span>在線</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#FEE2E2; color:#991B1B"><span class="h-1.5 w-1.5 rounded-full bg-ebm-error"></span>離線</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#FEF3C7; color:#92400E"><span class="h-1.5 w-1.5 rounded-full animate-pulse bg-ebm-warning"></span>同步中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7.4 Empty state -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">7.4 Empty State</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">資料為空時的安撫畫面。要有圖示、說明、以及 CTA 引導下一步。</p>
+      <div class="sg-demo">
+        <div class="text-center py-12">
+          <div class="mx-auto h-20 w-20 rounded-full bg-ebm-bg flex items-center justify-center mb-6">
+            <svg class="h-10 w-10 text-ebm-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          </div>
+          <h4 class="text-lg font-bold text-ebm-primary mb-2">尚無訂單記錄</h4>
+          <p class="text-sm text-ebm-text-muted max-w-sm mx-auto mb-6">您還沒有任何購買記錄。瀏覽產品型錄，挑選適合您醫療機構的解決方案。</p>
+          <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm hover:bg-ebm-cta-hover">瀏覽產品 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7.5 Loading / Skeleton -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">7.5 Loading / Skeleton</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">資料載入中時，Skeleton 比轉圈 spinner 更能降低感知等待時間。</p>
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Spinner -->
+          <div class="flex items-center justify-center py-12">
+            <svg class="animate-spin h-8 w-8 text-ebm-accent" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.2" stroke-width="3"/><path d="M12 2a10 10 0 0110 10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="ml-3 text-sm text-ebm-text-muted">載入中...</span>
+          </div>
+          <!-- Skeleton card -->
+          <div class="bg-white rounded-xl border border-ebm-border p-6 space-y-3">
+            <div class="h-5 w-24 rounded bg-ebm-bg animate-pulse"></div>
+            <div class="h-8 w-full rounded bg-ebm-bg animate-pulse"></div>
+            <div class="h-4 w-3/4 rounded bg-ebm-bg animate-pulse"></div>
+            <div class="h-4 w-1/2 rounded bg-ebm-bg animate-pulse"></div>
+            <div class="flex gap-2 pt-2">
+              <div class="h-9 w-24 rounded bg-ebm-bg animate-pulse"></div>
+              <div class="h-9 w-20 rounded bg-ebm-bg animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       08. Tables
+       ============================================ -->
+  <section id="ch-tables" class="sg-chapter px-12 py-16 bg-white border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 08</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Data Tables</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        Admin 後台最重要的元件。支援 sort / 勾選 / row actions / pagination / 搜尋 / filter。對應 <code class="sg-token-pill">/api/admin/products/list</code>、<code class="sg-token-pill">/api/orders/list</code>、<code class="sg-token-pill">/api/warehouse/list</code>（Dongle）等端點。
+      </p>
+    </div>
+
+    <!-- 8.1 完整的 Data Table (Admin 產品列表範例) -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">8.1 Data Table — 實戰：Admin 產品列表</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">包含：頁面 header / 搜尋列 / filter / 勾選 / 排序 / row actions / pagination / 空 state fallback。</p>
+
+      <div class="sg-demo p-0 overflow-hidden">
+        <!-- Table header bar -->
+        <div class="px-6 py-5 border-b border-ebm-border flex justify-between items-center flex-wrap gap-4">
+          <div>
+            <h4 class="text-xl font-bold text-ebm-primary">產品管理</h4>
+            <p class="text-sm text-ebm-text-muted mt-0.5">管理 EBM 產品線、模組與授權規則</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="px-4 py-2 rounded-lg border border-ebm-border text-sm font-medium text-ebm-text-muted hover:border-ebm-primary hover:text-ebm-primary">匯出 CSV</button>
+            <button class="px-4 py-2 rounded-lg bg-ebm-cta text-white text-sm font-semibold hover:bg-ebm-cta-hover flex items-center gap-1.5">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+              新增產品
+            </button>
+          </div>
+        </div>
+
+        <!-- Search + Filter bar -->
+        <div class="px-6 py-3 bg-ebm-bg border-b border-ebm-border flex gap-3 items-center flex-wrap">
+          <div class="relative flex-1 max-w-sm">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ebm-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" placeholder="搜尋產品名稱、ID、序號..." class="w-full pl-9 pr-4 py-2 rounded-lg border border-ebm-border bg-white text-sm focus:outline-none focus:border-ebm-accent">
+          </div>
+          <div class="flex gap-2 text-sm">
+            <button class="px-3 py-1.5 rounded-md border border-ebm-primary bg-ebm-primary text-white text-xs">全部 (6)</button>
+            <button class="px-3 py-1.5 rounded-md border border-ebm-border text-ebm-text-muted hover:border-ebm-primary text-xs">上架中 (5)</button>
+            <button class="px-3 py-1.5 rounded-md border border-ebm-border text-ebm-text-muted hover:border-ebm-primary text-xs">停售 (1)</button>
+          </div>
+          <div class="ml-auto text-xs text-ebm-text-muted">已勾選 <strong class="text-ebm-primary">2</strong> 項 · <a href="#" class="text-ebm-accent hover:underline">批次編輯</a></div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-ebm-bg text-ebm-text-muted text-xs uppercase tracking-wider">
+                <th class="px-6 py-3 text-left w-10"><input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent"></th>
+                <th class="px-6 py-3 text-left font-semibold">
+                  <button class="flex items-center gap-1 hover:text-ebm-primary">
+                    產品名稱
+                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+                  </button>
+                </th>
+                <th class="px-6 py-3 text-left font-semibold">產品 ID</th>
+                <th class="px-6 py-3 text-left font-semibold">模組數</th>
+                <th class="px-6 py-3 text-right font-semibold">
+                  <button class="flex items-center gap-1 ml-auto text-ebm-primary">
+                    起始價
+                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </th>
+                <th class="px-6 py-3 text-left font-semibold">狀態</th>
+                <th class="px-6 py-3 text-left font-semibold">最後更新</th>
+                <th class="px-6 py-3 text-right font-semibold w-20">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ebm-border">
+              <tr class="hover:bg-ebm-bg transition-colors" style="background:#FFF7ED">
+                <td class="px-6 py-4"><input type="checkbox" checked class="h-4 w-4 rounded accent-ebm-accent"></td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-ebm-gradient-accent">AR</div>
+                    <div>
+                      <div class="font-semibold text-ebm-primary">AgileRIS</div>
+                      <div class="text-xs text-ebm-text-muted">Radiology Information System</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 font-mono text-xs text-ebm-text-muted">PROD004</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-md bg-ebm-bg text-xs">12 個</span></td>
+                <td class="px-6 py-4 text-right font-mono font-semibold text-ebm-primary">NT$ 180,000</td>
+                <td class="px-6 py-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D"><span class="h-1.5 w-1.5 rounded-full bg-ebm-success"></span>上架中</span></td>
+                <td class="px-6 py-4 text-xs text-ebm-text-muted">2026-04-15</td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex gap-1 justify-end">
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted hover:text-ebm-primary" title="編輯">
+                      <svg class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                    </button>
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted hover:text-ebm-primary" title="更多">
+                      <svg class="h-4 w-4 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-ebm-bg transition-colors">
+                <td class="px-6 py-4"><input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent"></td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-ebm-gradient-accent">MP</div>
+                    <div>
+                      <div class="font-semibold text-ebm-primary">MobiPACS</div>
+                      <div class="text-xs text-ebm-text-muted">Mobile Medical Imaging</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 font-mono text-xs text-ebm-text-muted">PROD001</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-md bg-ebm-bg text-xs">8 個</span></td>
+                <td class="px-6 py-4 text-right font-mono font-semibold text-ebm-primary">NT$ 120,000</td>
+                <td class="px-6 py-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D"><span class="h-1.5 w-1.5 rounded-full bg-ebm-success"></span>上架中</span></td>
+                <td class="px-6 py-4 text-xs text-ebm-text-muted">2026-04-10</td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex gap-1 justify-end">
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted hover:text-ebm-primary"><svg class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted hover:text-ebm-primary"><svg class="h-4 w-4 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-ebm-bg transition-colors" style="background:#FFF7ED">
+                <td class="px-6 py-4"><input type="checkbox" checked class="h-4 w-4 rounded accent-ebm-accent"></td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-ebm-gradient-accent">QC</div>
+                    <div>
+                      <div class="font-semibold text-ebm-primary">ImageQC</div>
+                      <div class="text-xs text-ebm-text-muted">Quality Control</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 font-mono text-xs text-ebm-text-muted">PROD002</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-md bg-ebm-bg text-xs">5 個</span></td>
+                <td class="px-6 py-4 text-right font-mono font-semibold text-ebm-primary">NT$ 85,000</td>
+                <td class="px-6 py-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#DCFCE7; color:#15803D"><span class="h-1.5 w-1.5 rounded-full bg-ebm-success"></span>上架中</span></td>
+                <td class="px-6 py-4 text-xs text-ebm-text-muted">2026-03-28</td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex gap-1 justify-end">
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted hover:text-ebm-primary"><svg class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted hover:text-ebm-primary"><svg class="h-4 w-4 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-ebm-bg transition-colors opacity-60">
+                <td class="px-6 py-4"><input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent"></td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-ebm-text-muted">EX</div>
+                    <div>
+                      <div class="font-semibold text-ebm-primary">ExCD Legacy</div>
+                      <div class="text-xs text-ebm-text-muted">Enterprise Clinical Document</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 font-mono text-xs text-ebm-text-muted">PROD006</td>
+                <td class="px-6 py-4"><span class="px-2 py-0.5 rounded-md bg-ebm-bg text-xs">3 個</span></td>
+                <td class="px-6 py-4 text-right font-mono font-semibold text-ebm-text-muted line-through">NT$ 95,000</td>
+                <td class="px-6 py-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:#F1F5F9; color:#475569"><span class="h-1.5 w-1.5 rounded-full bg-ebm-text-muted"></span>已停售</span></td>
+                <td class="px-6 py-4 text-xs text-ebm-text-muted">2025-11-20</td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex gap-1 justify-end">
+                    <button class="h-8 w-8 rounded-md hover:bg-ebm-bg text-ebm-text-muted"><svg class="h-4 w-4 mx-auto" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table footer with pagination -->
+        <div class="px-6 py-3 border-t border-ebm-border flex justify-between items-center bg-ebm-bg flex-wrap gap-2">
+          <div class="text-xs text-ebm-text-muted">顯示 <strong class="text-ebm-primary">1-4</strong> / 共 <strong class="text-ebm-primary">6</strong> 筆</div>
+          <div class="flex items-center gap-1">
+            <button class="h-8 px-3 rounded-md border border-ebm-border text-xs text-ebm-text-muted disabled:opacity-40" disabled>‹</button>
+            <button class="h-8 w-8 rounded-md bg-ebm-primary text-white text-xs font-semibold">1</button>
+            <button class="h-8 w-8 rounded-md text-xs text-ebm-text-muted hover:bg-white">2</button>
+            <button class="h-8 px-3 rounded-md border border-ebm-border text-xs text-ebm-primary">›</button>
+            <div class="ml-4 flex items-center gap-2">
+              <span class="text-xs text-ebm-text-muted">每頁</span>
+              <select class="text-xs rounded-md border border-ebm-border py-1 px-2 bg-white"><option>20</option><option>50</option><option>100</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8.2 Compact Table (訂單列表片段) -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">8.2 Compact Table — 嵌入式訂單列表</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">用於 Dashboard 或 Modal 內，密度較高、沒有 header bar。</p>
+      <div class="sg-demo p-0 overflow-hidden">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-ebm-border text-ebm-text-muted text-xs uppercase tracking-wider">
+              <th class="px-5 py-2.5 text-left font-semibold">訂單編號</th>
+              <th class="px-5 py-2.5 text-left font-semibold">產品</th>
+              <th class="px-5 py-2.5 text-right font-semibold">金額</th>
+              <th class="px-5 py-2.5 text-left font-semibold">狀態</th>
+              <th class="px-5 py-2.5 text-left font-semibold">日期</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ebm-border">
+            <tr class="hover:bg-ebm-bg">
+              <td class="px-5 py-2.5 font-mono text-xs text-ebm-accent hover:underline cursor-pointer">#00010605</td>
+              <td class="px-5 py-2.5">EBM PACS (PROD001) · 3 modules</td>
+              <td class="px-5 py-2.5 text-right font-mono">NT$ 280,000</td>
+              <td class="px-5 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background:#DCFCE7; color:#15803D">已付款</span></td>
+              <td class="px-5 py-2.5 text-xs text-ebm-text-muted">2026-04-08</td>
+            </tr>
+            <tr class="hover:bg-ebm-bg">
+              <td class="px-5 py-2.5 font-mono text-xs text-ebm-accent hover:underline cursor-pointer">#00010606</td>
+              <td class="px-5 py-2.5">AgileRIS · 1 year Day License</td>
+              <td class="px-5 py-2.5 text-right font-mono">NT$ 180,000</td>
+              <td class="px-5 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background:#FFEDD5; color:#9A3412">處理中</span></td>
+              <td class="px-5 py-2.5 text-xs text-ebm-text-muted">2026-04-10</td>
+            </tr>
+            <tr class="hover:bg-ebm-bg">
+              <td class="px-5 py-2.5 font-mono text-xs text-ebm-accent hover:underline cursor-pointer">#00010607</td>
+              <td class="px-5 py-2.5">ImageQC upgrade · +2 modules</td>
+              <td class="px-5 py-2.5 text-right font-mono">NT$ 45,000</td>
+              <td class="px-5 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs" style="background:#E0F2FE; color:#0369A1">待確認</span></td>
+              <td class="px-5 py-2.5 text-xs text-ebm-text-muted">2026-04-14</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       09. Modals / Drawers
+       ============================================ -->
+  <section id="ch-modals" class="sg-chapter px-12 py-16 border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 09</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Modals / Drawers</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        替換舊系統的 jquery-ui dialog。Vue 3 建議用 <code class="sg-token-pill">&lt;dialog&gt;</code> 原生標籤 + <code class="sg-token-pill">&lt;Teleport to="body"&gt;</code> 搭配，避免 z-index 問題。
+      </p>
+    </div>
+
+    <!-- 9.1 Confirm Dialog -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">9.1 Confirm Dialog</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">用於刪除、取消訂單、離開頁面等需要二次確認的操作。</p>
+      <div class="sg-demo" style="background: rgba(11,36,71,0.4); min-height: 320px; display: flex; align-items: center; justify-content: center;">
+        <div class="bg-white rounded-xl shadow-ebm-hover w-full max-w-md">
+          <div class="p-6">
+            <div class="flex items-start gap-4 mb-5">
+              <div class="h-12 w-12 rounded-full flex items-center justify-center flex-shrink-0" style="background:#FEE2E2">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#EF4444" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-ebm-primary">確定要刪除此產品？</h3>
+                <p class="text-sm text-ebm-text-muted mt-2">
+                  刪除後 <strong class="font-mono text-ebm-primary">AgileRIS (PROD004)</strong> 將從上架清單中移除，其下所有模組也會一併刪除。此操作無法復原。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-ebm-bg border-t border-ebm-border flex justify-end gap-2 rounded-b-xl">
+            <button class="px-4 py-2 rounded-lg text-sm font-medium text-ebm-text-muted hover:bg-white">取消</button>
+            <button class="px-5 py-2 rounded-lg bg-ebm-error text-white text-sm font-semibold hover:opacity-90">確定刪除</button>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">&lt;!-- Vue 3 範例：&lt;EbmConfirmDialog /&gt; --&gt;</span>
+&lt;Teleport to=<span class="tok-str">"body"</span>&gt;
+  &lt;Transition name=<span class="tok-str">"fade"</span>&gt;
+    &lt;div v-if=<span class="tok-str">"open"</span> class=<span class="tok-str">"fixed inset-0 z-50 bg-ebm-primary/40
+                 flex items-center justify-center p-4"</span>&gt;
+      &lt;div class=<span class="tok-str">"bg-white rounded-xl shadow-ebm-hover w-full max-w-md"</span>&gt;
+        &lt;div class=<span class="tok-str">"p-6"</span>&gt; &lt;!-- icon + title + body --&gt; &lt;/div&gt;
+        &lt;div class=<span class="tok-str">"px-6 py-4 bg-ebm-bg border-t border-ebm-border
+                     flex justify-end gap-2 rounded-b-xl"</span>&gt;
+          &lt;button @click=<span class="tok-str">"close"</span>&gt;取消&lt;/button&gt;
+          &lt;button @click=<span class="tok-str">"confirm"</span> class=<span class="tok-str">"bg-ebm-error text-white"</span>&gt;確定&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/Transition&gt;
+&lt;/Teleport&gt;</pre>
+    </div>
+
+    <!-- 9.2 Form Modal -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">9.2 Form Modal — 新增/編輯 Entity</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">對應 <code class="sg-token-pill">/api/admin/products/module/create</code>、<code class="sg-token-pill">.../module/edit</code>。</p>
+      <div class="sg-demo" style="background: rgba(11,36,71,0.4); min-height: 520px; display: flex; align-items: flex-start; justify-content: center; padding-top: 40px;">
+        <div class="bg-white rounded-xl shadow-ebm-hover w-full max-w-lg">
+          <div class="px-6 py-5 border-b border-ebm-border flex justify-between items-center">
+            <div>
+              <h3 class="text-lg font-bold text-ebm-primary">新增模組</h3>
+              <p class="text-xs text-ebm-text-muted mt-0.5">MobiPACS · PROD001</p>
+            </div>
+            <button class="text-ebm-text-muted hover:text-ebm-primary">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+            <div>
+              <label class="block text-sm font-semibold text-ebm-primary mb-1.5">模組名稱 <span class="text-ebm-error">*</span></label>
+              <input type="text" placeholder="例：D1003 CT Connection" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ebm-primary mb-1.5">模組 ID</label>
+              <input type="text" value="D1003" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border bg-ebm-bg text-sm font-mono text-ebm-text-muted" readonly>
+              <p class="text-xs text-ebm-text-muted mt-1">系統自動產生，無法修改</p>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-ebm-primary mb-1.5">說明</label>
+              <textarea rows="2" class="w-full px-4 py-2.5 rounded-lg border border-ebm-border text-sm focus:outline-none focus:border-ebm-accent focus:ring-4 focus:ring-ebm-accent/15" placeholder="允許一臺 CT 傳入影像"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <label class="flex items-center gap-2 cursor-pointer p-3 rounded-lg border border-ebm-border">
+                <input type="checkbox" class="h-4 w-4 rounded accent-ebm-accent">
+                <span class="text-sm">必要模組</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer p-3 rounded-lg border border-ebm-border">
+                <input type="checkbox" checked class="h-4 w-4 rounded accent-ebm-accent">
+                <span class="text-sm">單次購買</span>
+              </label>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-ebm-bg border-t border-ebm-border flex justify-end gap-2 rounded-b-xl">
+            <button class="px-4 py-2 rounded-lg text-sm font-medium text-ebm-text-muted hover:bg-white">取消</button>
+            <button class="px-5 py-2 rounded-lg bg-ebm-cta text-white text-sm font-semibold hover:bg-ebm-cta-hover">建立模組</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9.3 Side Drawer -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">9.3 Side Drawer — 側拉面板</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">列表頁點「查看詳情」時用 drawer 而非跳頁，保持用戶脈絡。</p>
+      <div class="sg-demo p-0 overflow-hidden" style="background: rgba(11,36,71,0.4); min-height: 480px; position: relative;">
+        <div class="absolute inset-0 flex">
+          <div class="flex-1"></div>
+          <div class="bg-white w-full max-w-md shadow-ebm-hover overflow-y-auto">
+            <div class="px-6 py-5 border-b border-ebm-border flex justify-between items-center sticky top-0 bg-white">
+              <div>
+                <div class="text-xs text-ebm-text-muted">訂單詳情</div>
+                <h3 class="text-lg font-bold text-ebm-primary">#00010605</h3>
+              </div>
+              <button class="text-ebm-text-muted hover:text-ebm-primary">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="p-6 space-y-5">
+              <div>
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-1">狀態</div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium" style="background:#DCFCE7; color:#15803D"><span class="h-1.5 w-1.5 rounded-full bg-ebm-success"></span>已付款</span>
+              </div>
+              <div>
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-1">產品</div>
+                <div class="flex items-center gap-3">
+                  <div class="h-9 w-9 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-ebm-gradient-accent">MP</div>
+                  <div>
+                    <div class="font-semibold text-ebm-primary">MobiPACS</div>
+                    <div class="text-xs text-ebm-text-muted font-mono">PROD001 · 3 modules</div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-2">Dongle</div>
+                <div class="px-3 py-2 rounded-md border border-ebm-border text-sm font-mono flex items-center justify-between">
+                  <span>8000001</span>
+                  <span class="text-xs text-ebm-text-muted">Day License 90 days</span>
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider mb-2">模組清單</div>
+                <div class="space-y-2">
+                  <div class="flex justify-between text-sm py-1.5 border-b border-ebm-border"><span>D1001 CR Connection × 1</span><span class="font-mono">NT$ 20,000</span></div>
+                  <div class="flex justify-between text-sm py-1.5 border-b border-ebm-border"><span>D1003 CT Connection × 1</span><span class="font-mono">NT$ 35,000</span></div>
+                  <div class="flex justify-between text-sm py-1.5"><span>SI004 5,000 Studies × 1</span><span class="font-mono">NT$ 225,000</span></div>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-ebm-border flex justify-between items-center">
+                <span class="text-sm text-ebm-text-muted">總計</span>
+                <span class="text-2xl font-bold text-ebm-primary font-mono">NT$ 280,000</span>
+              </div>
+              <div class="flex gap-2 pt-2">
+                <button class="flex-1 px-4 py-2 rounded-lg border border-ebm-border text-sm font-medium text-ebm-text-muted hover:border-ebm-primary hover:text-ebm-primary">下載 PDF</button>
+                <button class="flex-1 px-4 py-2 rounded-lg bg-ebm-primary text-white text-sm font-semibold hover:opacity-90">查看完整</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       10. Commerce Components ⭐ EBM CORE
+       ============================================ -->
+  <section id="ch-commerce" class="sg-chapter px-12 py-16 bg-white border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-cta text-sm font-semibold uppercase tracking-widest mb-2">Chapter 10 · ⭐ EBM Differentiator</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Commerce Components</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        EBM 電子商務平台的靈魂 — <strong class="text-ebm-primary">Dongle（硬體序號授權）</strong>＋<strong class="text-ebm-primary">Module（模組化計價）</strong>＋<strong class="text-ebm-primary">Day License（試用天數）</strong>三位一體。這一章的元件跟一般 SaaS 訂閱制完全不同，是 EBM 獨有的計價模型。
+      </p>
+    </div>
+
+    <!-- 10.1 Shopping Cart Item -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">10.1 Shopping Cart Item</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">購物車中的一個 Dongle + 其模組清單。對應 <code class="sg-token-pill">/api/shopping-cart/detail</code>。</p>
+      <div class="sg-demo">
+        <div class="bg-white rounded-xl border border-ebm-border overflow-hidden">
+          <!-- Item header -->
+          <div class="px-5 py-4 bg-ebm-bg border-b border-ebm-border flex justify-between items-center">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" checked class="h-4 w-4 rounded accent-ebm-accent">
+              <div class="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold text-xs bg-ebm-gradient-accent">MP</div>
+              <div>
+                <div class="font-semibold text-ebm-primary">MobiPACS</div>
+                <div class="text-xs text-ebm-text-muted">Dongle #8000001 · Day License 90 days</div>
+              </div>
+            </div>
+            <button class="h-8 w-8 rounded-md hover:bg-white text-ebm-text-muted hover:text-ebm-error">
+              <svg class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg>
+            </button>
+          </div>
+          <!-- Module list -->
+          <div class="px-5 py-4 divide-y divide-ebm-border">
+            <div class="flex justify-between items-center py-2 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-ebm-bg text-ebm-text-muted">D1001</span>
+                <span>CR Connection × 1</span>
+              </div>
+              <span class="font-mono font-semibold text-ebm-primary">NT$ 20,000</span>
+            </div>
+            <div class="flex justify-between items-center py-2 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-ebm-bg text-ebm-text-muted">D1003</span>
+                <span>CT Connection × 1</span>
+              </div>
+              <span class="font-mono font-semibold text-ebm-primary">NT$ 35,000</span>
+            </div>
+            <div class="flex justify-between items-center py-2 text-sm">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-ebm-bg text-ebm-text-muted">SI004</span>
+                <span>5,000 Studies 儲存量</span>
+              </div>
+              <span class="font-mono font-semibold text-ebm-primary">NT$ 225,000</span>
+            </div>
+          </div>
+          <!-- Subtotal -->
+          <div class="px-5 py-3 bg-ebm-bg border-t border-ebm-border flex justify-between items-center">
+            <span class="text-sm text-ebm-text-muted">小計</span>
+            <span class="text-lg font-bold text-ebm-primary font-mono">NT$ 280,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10.2 Dongle Selector -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">10.2 Dongle Selector</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">新購/升級流程「選擇 Dongle」步驟。顯示客戶持有的 Dongle，可選現有升級或新購。</p>
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <label class="bg-white rounded-xl border-2 border-ebm-cta p-5 cursor-pointer shadow-ebm relative">
+            <input type="radio" name="dongle" checked class="sr-only">
+            <div class="absolute top-3 right-3 h-5 w-5 rounded-full bg-ebm-cta flex items-center justify-center">
+              <svg class="h-3 w-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div class="font-mono font-bold text-lg text-ebm-primary">#8000001</div>
+            <div class="text-xs text-ebm-text-muted mt-1">MobiPACS · 現有 3 個模組</div>
+            <div class="text-xs mt-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full" style="background:#DBEAFE; color:#1E40AF">在購物車</span></div>
+            <div class="text-xs text-ebm-text-muted mt-2">購買日數：<strong class="text-ebm-primary">90 天</strong></div>
+          </label>
+
+          <label class="bg-white rounded-xl border-2 border-ebm-border p-5 cursor-pointer hover:border-ebm-accent">
+            <input type="radio" name="dongle" class="sr-only">
+            <div class="font-mono font-bold text-lg text-ebm-primary">#8000034</div>
+            <div class="text-xs text-ebm-text-muted mt-1">AgileRIS · 現有 5 個模組</div>
+            <div class="text-xs mt-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full" style="background:#DCFCE7; color:#15803D">已啟用</span></div>
+            <div class="text-xs text-ebm-text-muted mt-2">Buyout License · 永久授權</div>
+          </label>
+
+          <label class="bg-white rounded-xl border-2 border-dashed border-ebm-border p-5 cursor-pointer hover:border-ebm-accent hover:bg-ebm-bg flex flex-col items-center justify-center text-center">
+            <input type="radio" name="dongle" class="sr-only">
+            <div class="h-10 w-10 rounded-full bg-ebm-bg flex items-center justify-center mb-2">
+              <svg class="h-5 w-5 text-ebm-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14"/></svg>
+            </div>
+            <div class="font-semibold text-sm text-ebm-primary">新購 Dongle</div>
+            <div class="text-xs text-ebm-text-muted mt-1">開立新的授權序號</div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10.3 Module Price Configurator (Vue interactive) -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">
+        10.3 Module Price Configurator
+        <span class="ml-2 px-2 py-0.5 rounded-full text-xs font-bold bg-ebm-cta text-white">⭐ Live Demo</span>
+      </h3>
+      <p class="text-sm text-ebm-text-muted mb-6">
+        <strong>這是一個真的可以操作的 Vue 3 demo。</strong> 勾選模組、調整數量、切換授權類型，右側總價會即時重算。對應 <code class="sg-token-pill">ModuleInfo + ModulePriceTypeInfo + BuyProductModuleInfo.Subtotal</code>。
+      </p>
+
+      <div id="price-configurator" class="sg-demo p-0 overflow-hidden">
+        <div class="grid lg:grid-cols-3">
+          <!-- Left: Module list -->
+          <div class="lg:col-span-2 p-6 space-y-3">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-lg font-bold text-ebm-primary">MobiPACS · 模組設定</h4>
+              <div class="text-xs text-ebm-text-muted">已選 <strong class="text-ebm-primary">{{ selectedCount }}</strong> / {{ modules.length }} 個</div>
+            </div>
+
+            <label v-for="m in modules" :key="m.id"
+              :class="[
+                'block rounded-xl border-2 p-4 transition-all cursor-pointer',
+                m.selected || m.isNecessary
+                  ? 'border-ebm-accent bg-blue-50/50'
+                  : 'border-ebm-border bg-white hover:border-ebm-accent'
+              ]">
+              <div class="flex items-start gap-3">
+                <input type="checkbox" v-model="m.selected" :disabled="m.isNecessary"
+                  class="h-5 w-5 mt-0.5 rounded accent-ebm-accent">
+                <div class="flex-1">
+                  <div class="flex justify-between items-start">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-ebm-bg text-ebm-text-muted">{{ m.id }}</span>
+                        <span class="font-semibold text-ebm-primary">{{ m.name }}</span>
+                        <span v-if="m.isNecessary" class="text-xs px-2 py-0.5 rounded-full bg-ebm-cta text-white">必要</span>
+                      </div>
+                      <div class="text-xs text-ebm-text-muted mt-1">{{ m.description }}</div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-mono font-bold text-ebm-primary">NT$ {{ formatPrice(subtotal(m)) }}</div>
+                      <div class="text-xs text-ebm-text-muted mt-0.5">{{ priceFormularDesc(m) }}</div>
+                    </div>
+                  </div>
+
+                  <!-- Per-unit quantity control -->
+                  <div v-if="(m.selected || m.isNecessary) && m.priceType === 'per-unit'"
+                    class="flex items-center gap-2 mt-3 pl-1">
+                    <span class="text-xs text-ebm-text-muted">數量：</span>
+                    <button @click.prevent="m.quantity = Math.max(m.step, m.quantity - m.step)"
+                      class="h-7 w-7 rounded-md border border-ebm-border hover:border-ebm-accent text-ebm-text-muted">−</button>
+                    <input type="number" v-model.number="m.quantity" :step="m.step"
+                      class="w-24 h-7 px-2 rounded-md border border-ebm-border text-sm text-center font-mono">
+                    <button @click.prevent="m.quantity += m.step"
+                      class="h-7 w-7 rounded-md border border-ebm-border hover:border-ebm-accent text-ebm-text-muted">+</button>
+                    <span class="text-xs text-ebm-text-muted">{{ m.unit }}（每 {{ m.step }} {{ m.unit }} 為一檔）</span>
+                  </div>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Right: Price Summary Panel -->
+          <div class="bg-ebm-primary text-white p-6 lg:sticky lg:top-0 lg:h-fit">
+            <div class="text-xs text-white/60 uppercase tracking-widest mb-4">報價小計</div>
+
+            <!-- License selector -->
+            <div class="mb-5">
+              <div class="text-xs text-white/70 mb-2">授權類型</div>
+              <div class="space-y-1.5">
+                <label v-for="lt in licenseOptions" :key="lt.value"
+                  class="flex items-center gap-2 cursor-pointer text-sm">
+                  <input type="radio" v-model="licenseType" :value="lt.value" class="accent-ebm-cta">
+                  <span>{{ lt.label }}</span>
+                  <span v-if="lt.discount" class="text-xs px-1.5 py-0.5 rounded-md bg-ebm-cta text-white ml-auto">
+                    -{{ Math.round(lt.discount * 100) }}%
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Subtotals -->
+            <div class="space-y-2 pb-4 border-b border-white/20 text-sm">
+              <div v-for="m in selectedModules" :key="m.id" class="flex justify-between">
+                <span class="text-white/70 truncate pr-2">{{ m.name }}</span>
+                <span class="font-mono whitespace-nowrap">{{ formatPrice(subtotal(m)) }}</span>
+              </div>
+              <div v-if="selectedModules.length === 0" class="text-sm text-white/60 italic">尚未選擇任何模組</div>
+            </div>
+
+            <div class="py-3 space-y-2 text-sm border-b border-white/20">
+              <div class="flex justify-between text-white/70">
+                <span>Buyout 小計</span>
+                <span class="font-mono">NT$ {{ formatPrice(buyoutTotal) }}</span>
+              </div>
+              <div v-if="currentLicense.discount" class="flex justify-between text-ebm-cta">
+                <span>{{ currentLicense.label }} 折扣</span>
+                <span class="font-mono">− NT$ {{ formatPrice(discountAmount) }}</span>
+              </div>
+            </div>
+
+            <!-- Grand total -->
+            <div class="pt-4">
+              <div class="text-xs text-white/60">總計</div>
+              <div class="text-3xl font-black font-mono mt-1">NT$ {{ formatPrice(grandTotal) }}</div>
+              <div v-if="currentLicense.days" class="text-xs text-white/60 mt-1">
+                Day License · {{ currentLicense.days }} 天
+              </div>
+            </div>
+
+            <button class="w-full mt-5 py-3 rounded-lg bg-ebm-cta hover:bg-ebm-cta-hover font-semibold transition-colors">
+              加入購物車
+            </button>
+            <p class="text-xs text-white/50 text-center mt-3">本報價僅供參考，最終以訂單為準</p>
+          </div>
+        </div>
+      </div>
+<pre class="sg-code"><span class="tok-comment">// Vue 3 Composition API 完整實作（節錄關鍵邏輯）</span>
+<span class="tok-comment">// 對應 schema: ModuleInfo + ModulePriceTypeInfo</span>
+
+const modules = ref([
+  { id: <span class="tok-str">'D1001'</span>, name: <span class="tok-str">'CR Connection'</span>, price: 20000,
+    priceType: <span class="tok-str">'fixed'</span>, selected: true, isNecessary: false },
+  { id: <span class="tok-str">'SI004'</span>, name: <span class="tok-str">'Studies 儲存量'</span>, price: 45,
+    priceType: <span class="tok-str">'per-unit'</span>, unit: <span class="tok-str">'個'</span>, quantity: 5000, step: 1000,
+    selected: true, isNecessary: true },
+])
+
+<span class="tok-comment">// subtotal 函式對應 PriceFormular 的執行結果</span>
+const subtotal = (m) =&gt; {
+  if (!m.selected && !m.isNecessary) return 0
+  if (m.priceType === <span class="tok-str">'per-unit'</span>) return m.price * m.quantity
+  return m.price
+}
+
+const buyoutTotal = computed(() =&gt;
+  modules.value.reduce((sum, m) =&gt; sum + subtotal(m), 0))
+
+const grandTotal = computed(() =&gt;
+  buyoutTotal.value * (1 - currentLicense.value.discount))</pre>
+    </div>
+
+    <!-- 10.4 Order Status Flow -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">10.4 Order Status Flow — 訂單狀態時間軸</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">客戶端訂單詳情頁的狀態進度。對應 <code class="sg-token-pill">ChangeOrderStatusRequest.StatusId</code>。</p>
+      <div class="sg-demo">
+        <div class="flex justify-between items-start relative">
+          <!-- Progress line background -->
+          <div class="absolute top-5 left-10 right-10 h-0.5 bg-ebm-border"></div>
+          <div class="absolute top-5 left-10 h-0.5 bg-ebm-success" style="width: calc(50% - 20px)"></div>
+
+          <div class="flex flex-col items-center flex-1 relative z-10">
+            <div class="h-10 w-10 rounded-full bg-ebm-success flex items-center justify-center text-white">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div class="text-xs font-semibold text-ebm-primary mt-2">下單</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">04/08 14:32</div>
+          </div>
+          <div class="flex flex-col items-center flex-1 relative z-10">
+            <div class="h-10 w-10 rounded-full bg-ebm-success flex items-center justify-center text-white">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div class="text-xs font-semibold text-ebm-primary mt-2">付款</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">04/08 15:10</div>
+          </div>
+          <div class="flex flex-col items-center flex-1 relative z-10">
+            <div class="h-10 w-10 rounded-full bg-ebm-cta flex items-center justify-center text-white font-bold" style="box-shadow: 0 0 0 4px rgba(247,110,17,0.2)">3</div>
+            <div class="text-xs font-semibold text-ebm-primary mt-2">處理中</div>
+            <div class="text-xs text-ebm-cta mt-0.5 font-semibold">● 進行中</div>
+          </div>
+          <div class="flex flex-col items-center flex-1 relative z-10">
+            <div class="h-10 w-10 rounded-full bg-ebm-bg border-2 border-ebm-border text-ebm-text-muted flex items-center justify-center font-bold">4</div>
+            <div class="text-xs font-medium text-ebm-text-muted mt-2">出貨</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">預計 04/12</div>
+          </div>
+          <div class="flex flex-col items-center flex-1 relative z-10">
+            <div class="h-10 w-10 rounded-full bg-ebm-bg border-2 border-ebm-border text-ebm-text-muted flex items-center justify-center font-bold">5</div>
+            <div class="text-xs font-medium text-ebm-text-muted mt-2">完成</div>
+            <div class="text-xs text-ebm-text-muted mt-0.5">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10.5 Day License Countdown -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">10.5 Day License Countdown — 到期倒數</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">
+        Day License 的剩餘天數提示卡。對應 <code class="sg-token-pill">BuyProductInfo.RemainDayLicenseCount</code> + <code class="sg-token-pill">LicenseExpiredDate</code>。
+        三種色調對應安全（>30 天）、警告（7-30 天）、危險（&lt;7 天）。
+      </p>
+      <div class="sg-demo">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Safe -->
+          <div class="bg-white rounded-xl border border-ebm-border p-5">
+            <div class="flex justify-between items-start mb-3">
+              <div class="text-xs text-ebm-text-muted uppercase tracking-wider">AgileRIS</div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs" style="background:#DCFCE7; color:#15803D"><span class="h-1.5 w-1.5 rounded-full bg-ebm-success"></span>使用中</span>
+            </div>
+            <div class="text-3xl font-black text-ebm-primary font-mono">76<span class="text-base font-normal text-ebm-text-muted ml-1">天</span></div>
+            <div class="text-xs text-ebm-text-muted mt-1">到期日：2026-07-02</div>
+            <div class="mt-3 h-1.5 bg-ebm-bg rounded-full overflow-hidden">
+              <div class="h-full bg-ebm-success" style="width: 84%"></div>
+            </div>
+          </div>
+          <!-- Warning -->
+          <div class="bg-white rounded-xl border-2 p-5" style="border-color:#FCD34D">
+            <div class="flex justify-between items-start mb-3">
+              <div class="text-xs text-ebm-text-muted uppercase tracking-wider">MobiPACS</div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs" style="background:#FEF3C7; color:#92400E"><span class="h-1.5 w-1.5 rounded-full bg-ebm-warning"></span>即將到期</span>
+            </div>
+            <div class="text-3xl font-black font-mono" style="color:#D97706">14<span class="text-base font-normal text-ebm-text-muted ml-1">天</span></div>
+            <div class="text-xs text-ebm-text-muted mt-1">到期日：2026-05-01</div>
+            <div class="mt-3 h-1.5 bg-ebm-bg rounded-full overflow-hidden">
+              <div class="h-full" style="width: 16%; background:#FBBF24"></div>
+            </div>
+            <button class="w-full mt-4 py-2 rounded-lg bg-ebm-cta text-white text-xs font-semibold hover:bg-ebm-cta-hover">立即續約</button>
+          </div>
+          <!-- Critical -->
+          <div class="bg-white rounded-xl border-2 p-5" style="border-color:#FCA5A5">
+            <div class="flex justify-between items-start mb-3">
+              <div class="text-xs text-ebm-text-muted uppercase tracking-wider">ImageQC (試用)</div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs" style="background:#FEE2E2; color:#991B1B"><span class="h-1.5 w-1.5 rounded-full animate-pulse bg-ebm-error"></span>即將停用</span>
+            </div>
+            <div class="text-3xl font-black font-mono text-ebm-error">3<span class="text-base font-normal text-ebm-text-muted ml-1">天</span></div>
+            <div class="text-xs text-ebm-text-muted mt-1">到期日：2026-04-20</div>
+            <div class="mt-3 h-1.5 bg-ebm-bg rounded-full overflow-hidden">
+              <div class="h-full bg-ebm-error" style="width: 3%"></div>
+            </div>
+            <button class="w-full mt-4 py-2 rounded-lg bg-ebm-error text-white text-xs font-semibold hover:opacity-90">緊急購買</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vue 3 app for Price Configurator -->
+  <script>
+    (function mountPriceConfigurator() {
+      if (typeof Vue === 'undefined') { console.warn('Vue 3 not loaded'); return; }
+      const { createApp, ref, computed } = Vue;
+
+      const app = createApp({
+        setup() {
+          const modules = ref([
+            { id: 'D1001', name: 'CR Connection', description: '允許一臺 CR 設備傳入影像',
+              price: 20000, priceType: 'fixed', selected: true, isNecessary: false },
+            { id: 'D1003', name: 'CT Connection', description: '允許一臺 CT 設備傳入影像',
+              price: 35000, priceType: 'fixed', selected: true, isNecessary: false },
+            { id: 'SI004', name: 'Studies 儲存量', description: '影像儲存的檢查筆數',
+              price: 45, priceType: 'per-unit', unit: '筆', quantity: 5000, step: 1000,
+              selected: true, isNecessary: true },
+            { id: 'AI001', name: 'AI 輔助診斷', description: '氣胸自動偵測（≥95% 準確率）',
+              price: 80000, priceType: 'fixed', selected: false, isNecessary: false },
+            { id: 'CLOUD', name: '雲端備份', description: 'AWS S3 異地備份（每年）',
+              price: 15000, priceType: 'per-unit', unit: '年', quantity: 1, step: 1,
+              selected: false, isNecessary: false },
+          ]);
+
+          const licenseOptions = [
+            { value: 'buyout', label: 'Buyout（買斷）', discount: 0, days: null },
+            { value: 'day365', label: 'Day License 365 天', discount: 0.50, days: 365 },
+            { value: 'day90', label: 'Day License 90 天', discount: 0.75, days: 90 },
+          ];
+          const licenseType = ref('buyout');
+
+          const subtotal = (m) => {
+            if (!m.selected && !m.isNecessary) return 0;
+            if (m.priceType === 'per-unit') return m.price * m.quantity;
+            return m.price;
+          };
+
+          const formatPrice = (n) => Math.round(n).toLocaleString('en-US');
+
+          const priceFormularDesc = (m) => {
+            if (m.priceType === 'per-unit') return `NT$ ${m.price}/${m.unit}`;
+            return '一次性';
+          };
+
+          const selectedModules = computed(() =>
+            modules.value.filter(m => m.selected || m.isNecessary));
+          const selectedCount = computed(() => selectedModules.value.length);
+          const buyoutTotal = computed(() =>
+            modules.value.reduce((sum, m) => sum + subtotal(m), 0));
+          const currentLicense = computed(() =>
+            licenseOptions.find(l => l.value === licenseType.value));
+          const discountAmount = computed(() =>
+            Math.round(buyoutTotal.value * currentLicense.value.discount));
+          const grandTotal = computed(() =>
+            buyoutTotal.value - discountAmount.value);
+
+          return {
+            modules, licenseOptions, licenseType, currentLicense,
+            selectedModules, selectedCount,
+            buyoutTotal, discountAmount, grandTotal,
+            subtotal, formatPrice, priceFormularDesc,
+          };
+        }
+      });
+
+      const el = document.getElementById('price-configurator');
+      if (el) app.mount(el);
+    })();
+  </script>
+
+  <!-- ============================================
+       11. Page Patterns
+       ============================================ -->
+  <section id="ch-patterns" class="sg-chapter px-12 py-16 border-t border-ebm-border">
+    <div class="mb-10">
+      <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-2">Chapter 11</div>
+      <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">Page Patterns</h2>
+      <p class="text-lg text-ebm-text-muted max-w-3xl">
+        把前面的原子元件組裝成可直接複製的整頁區塊。這些 pattern 是實際 landing page / 後台頁 的骨架。
+      </p>
+    </div>
+
+    <!-- 11.1 Hero + Trust-bar -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">11.1 Hero + Trust-bar（AgileRIS）</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">一頁式 DM 的首屏。深藍漸層 + 認證標章 — 對應 medical-it-adaptation 的黃金結構。</p>
+      <div class="sg-demo p-0 overflow-hidden rounded-xl">
+        <div class="bg-ebm-gradient-hero text-white p-12 relative overflow-hidden">
+          <div class="absolute -top-20 -right-20 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(0,161,224,0.15), transparent 70%);"></div>
+          <div class="relative z-10 max-w-3xl">
+            <div class="inline-block px-3 py-1 rounded-full text-xs font-medium border mb-5" style="background:rgba(0,161,224,0.15); border-color:rgba(0,161,224,0.3); color:#7DD3FC">🚀 專為現代放射科打造</div>
+            <h1 class="text-5xl font-extrabold tracking-tight leading-tight mb-4">零學習曲線的<br>雲原生放射資訊系統</h1>
+            <p class="text-lg text-white/85 leading-relaxed mb-7 max-w-2xl">AgileRIS 讓放射師隨時隨地，無需訓練即上手。從報告產製到影像存取，一站式完成現代放射科所有工作流程。</p>
+            <div class="flex gap-3 flex-wrap">
+              <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm hover:bg-ebm-cta-hover">預約實機展示</button>
+              <button class="px-6 py-3 rounded-lg border-2 border-white text-white bg-transparent font-semibold text-sm hover:bg-white hover:text-ebm-primary transition-colors">下載產品型錄</button>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/15">
+              <div class="text-xs uppercase tracking-widest text-white/60 mb-3">合規認證</div>
+              <div class="flex gap-3 flex-wrap">
+                <div class="px-4 py-1.5 border border-white/20 rounded-md text-sm font-semibold text-white/90">HIPAA 合規</div>
+                <div class="px-4 py-1.5 border border-white/20 rounded-md text-sm font-semibold text-white/90">DICOM 3.0</div>
+                <div class="px-4 py-1.5 border border-white/20 rounded-md text-sm font-semibold text-white/90">ISO 27001</div>
+                <div class="px-4 py-1.5 border border-white/20 rounded-md text-sm font-semibold text-white/90">FDA Class II</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11.2 Section Header -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">11.2 Section Header（標準三段式）</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">Eyebrow → Title → Subtitle 三段式，貫穿所有主要區塊。</p>
+      <div class="sg-demo">
+        <div class="text-center max-w-2xl mx-auto">
+          <div class="text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-3">核心價值</div>
+          <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-4">為什麼選擇 AgileRIS</h2>
+          <p class="text-lg text-ebm-text-muted">四大核心優勢，重新定義現代放射科的工作方式</p>
+        </div>
+      </div>
+<pre class="sg-code">&lt;header class=<span class="tok-str">"text-center max-w-2xl mx-auto mb-16"</span>&gt;
+  &lt;div class=<span class="tok-str">"text-ebm-accent text-sm font-semibold uppercase tracking-widest mb-3"</span>&gt;
+    {{ eyebrow }}
+  &lt;/div&gt;
+  &lt;h2 class=<span class="tok-str">"text-4xl font-extrabold text-ebm-primary tracking-tight mb-4"</span>&gt;
+    {{ title }}
+  &lt;/h2&gt;
+  &lt;p class=<span class="tok-str">"text-lg text-ebm-text-muted"</span>&gt;{{ subtitle }}&lt;/p&gt;
+&lt;/header&gt;</pre>
+    </div>
+
+    <!-- 11.3 CTA Section -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">11.3 CTA Section（頁尾行動呼籲）</h3>
+      <div class="sg-demo p-0 overflow-hidden rounded-xl">
+        <div class="px-8 py-16 text-center" style="background: linear-gradient(135deg, #F8FAFC 0%, #E0F2FE 100%);">
+          <h2 class="text-4xl font-extrabold text-ebm-primary tracking-tight mb-3">準備好讓放射科進入雲端時代了嗎？</h2>
+          <p class="text-lg text-ebm-text-muted max-w-xl mx-auto mb-7">加入超過 200 家醫療院所的行列，體驗零學習曲線的新一代放射資訊系統。</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <button class="px-6 py-3 rounded-lg bg-ebm-cta text-white font-semibold text-sm hover:bg-ebm-cta-hover">預約實機展示</button>
+            <button class="px-6 py-3 rounded-lg border-2 border-ebm-border text-ebm-primary font-semibold text-sm hover:border-ebm-primary">聯絡業務顧問</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11.4 Footer -->
+    <div class="mb-12">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">11.4 Footer（四欄式）</h3>
+      <div class="sg-demo p-0 overflow-hidden rounded-xl">
+        <footer class="bg-ebm-primary text-white/70 px-8 py-10 text-sm">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-6">
+            <div class="md:col-span-1">
+              <div class="text-white font-extrabold text-lg mb-3">EBM Technologies</div>
+              <p class="text-xs leading-relaxed">專業醫療影像與資訊系統解決方案提供商，服務全台超過 200 家醫療院所。</p>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-xs uppercase tracking-widest mb-3">產品</div>
+              <ul class="space-y-1.5 text-xs">
+                <li><a href="#" class="hover:text-white">MobiPACS</a></li>
+                <li><a href="#" class="hover:text-white">AgileRIS</a></li>
+                <li><a href="#" class="hover:text-white">ImageQC</a></li>
+                <li><a href="#" class="hover:text-white">EPS Pi</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-xs uppercase tracking-widest mb-3">資源</div>
+              <ul class="space-y-1.5 text-xs">
+                <li><a href="#" class="hover:text-white">產品型錄</a></li>
+                <li><a href="#" class="hover:text-white">技術文件</a></li>
+                <li><a href="#" class="hover:text-white">客戶案例</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="text-white font-semibold text-xs uppercase tracking-widest mb-3">聯絡我們</div>
+              <ul class="space-y-1.5 text-xs">
+                <li><a href="#" class="hover:text-white">業務諮詢</a></li>
+                <li><a href="#" class="hover:text-white">技術支援</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pt-6 border-t border-white/10 text-xs text-center">© 2026 EBM Technologies. All rights reserved.</div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- 11.5 Admin Dashboard Layout -->
+    <div class="mb-4">
+      <h3 class="text-xl font-bold text-ebm-primary mb-4">11.5 Admin Dashboard Layout</h3>
+      <p class="text-sm text-ebm-text-muted mb-6">左側欄導航 + 頂部麵包屑 + 主內容區 + 右側輔助面板。</p>
+      <div class="sg-demo p-0 overflow-hidden rounded-xl">
+        <div class="flex" style="min-height: 480px;">
+          <!-- Sidebar -->
+          <aside class="w-56 bg-ebm-primary text-white/80 flex-shrink-0">
+            <div class="p-5 border-b border-white/10">
+              <div class="text-base font-extrabold text-white">EBM · Admin</div>
+              <div class="text-xs text-white/50 mt-0.5">v2.0</div>
+            </div>
+            <nav class="py-3 text-sm">
+              <a href="#" class="flex items-center gap-3 px-5 py-2 hover:bg-white/5">📊 儀表板</a>
+              <a href="#" class="flex items-center gap-3 px-5 py-2 bg-white/5 border-l-2 border-ebm-cta text-white">📦 產品管理</a>
+              <a href="#" class="flex items-center gap-3 px-5 py-2 hover:bg-white/5">🧩 模組管理</a>
+              <a href="#" class="flex items-center gap-3 px-5 py-2 hover:bg-white/5">📋 訂單</a>
+              <a href="#" class="flex items-center gap-3 px-5 py-2 hover:bg-white/5">🔑 Dongle</a>
+              <a href="#" class="flex items-center gap-3 px-5 py-2 hover:bg-white/5">👥 使用者</a>
+              <a href="#" class="flex items-center gap-3 px-5 py-2 hover:bg-white/5">📈 報告</a>
+            </nav>
+          </aside>
+
+          <!-- Main -->
+          <div class="flex-1 bg-ebm-bg">
+            <!-- Top bar -->
+            <div class="bg-white border-b border-ebm-border px-6 py-3 flex justify-between items-center">
+              <nav class="flex items-center gap-2 text-sm">
+                <a href="#" class="text-ebm-text-muted">首頁</a>
+                <span class="text-ebm-border">/</span>
+                <span class="text-ebm-primary font-semibold">產品管理</span>
+              </nav>
+              <div class="flex items-center gap-3">
+                <button class="h-9 w-9 rounded-lg hover:bg-ebm-bg text-ebm-text-muted">
+                  <svg class="h-4 w-4 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                </button>
+                <div class="h-9 w-9 rounded-full bg-ebm-accent flex items-center justify-center text-white font-bold text-sm">W</div>
+              </div>
+            </div>
+
+            <!-- Content stats -->
+            <div class="p-6 grid grid-cols-4 gap-4">
+              <div class="bg-white rounded-lg p-4 border border-ebm-border">
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider">總產品</div>
+                <div class="text-2xl font-black text-ebm-primary mt-1">6</div>
+                <div class="text-xs text-ebm-success mt-1">↑ 1 本月新增</div>
+              </div>
+              <div class="bg-white rounded-lg p-4 border border-ebm-border">
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider">總模組</div>
+                <div class="text-2xl font-black text-ebm-primary mt-1">47</div>
+                <div class="text-xs text-ebm-text-muted mt-1">涵蓋所有產品</div>
+              </div>
+              <div class="bg-white rounded-lg p-4 border border-ebm-border">
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider">本月訂單</div>
+                <div class="text-2xl font-black text-ebm-primary mt-1">23</div>
+                <div class="text-xs text-ebm-success mt-1">↑ 15% vs 上月</div>
+              </div>
+              <div class="bg-white rounded-lg p-4 border border-ebm-border">
+                <div class="text-xs text-ebm-text-muted uppercase tracking-wider">營收（月）</div>
+                <div class="text-2xl font-black text-ebm-primary mt-1 font-mono">NT$ 4.2M</div>
+                <div class="text-xs text-ebm-success mt-1">↑ 8%</div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 text-xs text-ebm-text-muted">
+              （主內容區 — 產品列表 / 訂單 / Dongle 列表等會渲染在此處）
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ebm-primary text-white/70 px-12 py-12 text-sm">
+    <div class="flex justify-between items-start flex-wrap gap-8">
+      <div>
+        <div class="text-white font-bold text-lg mb-2">EBM Design Language</div>
+        <div>v1.0 · Phase 2 完成（11 章全集）</div>
+        <div class="text-xs text-white/40 mt-2">© 2026 EBM Technologies</div>
+      </div>
+      <div class="text-xs space-y-1">
+        <div><span class="text-white/40">Source Skill:</span> cpq-design-language</div>
+        <div><span class="text-white/40">Blend:</span> 70% Conga · 20% DealHub · 10% AppDirect</div>
+        <div><span class="text-white/40">Stack:</span> Vue 3 + TypeScript + Tailwind CSS</div>
+        <div><span class="text-white/40">API:</span> EBMECAPI v1 · 65 endpoints · 48 schemas</div>
+        <div><span class="text-white/40">Status:</span> <span class="text-ebm-success">✓ 11 章全部完成</span> · Commerce live demo · IPQN step indicator · Admin dashboard</div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Scroll-spy: 高亮目前章節
+  const sections = document.querySelectorAll('.sg-chapter');
+  const navLinks = document.querySelectorAll('.sg-nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

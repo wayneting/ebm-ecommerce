@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealHub 風格 - 引導式報價流程範本</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --purple: #6B46C1;
+  --deep-purple: #4C1D95;
+  --pink: #EC4899;
+  --bg-light: #F5F3FF;
+  --text: #111827;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --gradient: linear-gradient(135deg, #6B46C1 0%, #EC4899 100%);
+  --radius: 16px;
+  --shadow: 0 20px 60px rgba(107, 70, 193, 0.15);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Noto Sans TC', sans-serif;
+  color: var(--text);
+  background: var(--bg-light);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.logo {
+  display: inline-block;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.header p {
+  font-size: 18px;
+  color: var(--text-muted);
+}
+
+/* Progress */
+.progress-bar {
+  background: white;
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+.progress-fill {
+  background: var(--gradient);
+  height: 8px;
+  border-radius: 999px;
+  width: 40%;
+  transition: width 0.3s;
+}
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  gap: 16px;
+}
+.step {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  position: relative;
+}
+.step.active { color: var(--purple); font-weight: 700; }
+.step.completed { color: var(--purple); }
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.step.active .step-number {
+  background: var(--gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(107, 70, 193, 0.3);
+}
+.step.completed .step-number {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 48px;
+  box-shadow: var(--shadow);
+}
+.question-label {
+  display: inline-block;
+  background: var(--bg-light);
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.card h2 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.card-subtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+/* Options */
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.option {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.option:hover {
+  border-color: var(--purple);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(107, 70, 193, 0.1);
+}
+.option.selected {
+  border-color: var(--purple);
+  background: var(--bg-light);
+}
+.option-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--bg-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.option-content h4 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.option-content p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Navigation buttons */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+}
+.btn {
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.btn-back {
+  background: transparent;
+  color: var(--text-muted);
+}
+.btn-back:hover { color: var(--text); }
+.btn-next {
+  background: var(--gradient);
+  color: white;
+  padding: 14px 36px;
+  box-shadow: 0 10px 30px rgba(107, 70, 193, 0.25);
+}
+.btn-next:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 40px rgba(107, 70, 193, 0.35);
+}
+
+/* Hint */
+.hint {
+  background: linear-gradient(135deg, #F5F3FF 0%, #FCE7F3 100%);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+.hint-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.hint-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+}
+.hint-text strong { color: var(--purple); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">EPS Pi — Interactive Quote Navigator</div>
+    <h1>為您量身打造 EBM 解決方案</h1>
+    <p>回答 4 個簡單問題，獲得專屬報價與產品建議</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="step-indicator">
+    <div class="step completed">
+      <div class="step-number">✓</div>
+      機構類型
+    </div>
+    <div class="step active">
+      <div class="step-number">2</div>
+      現有系統
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      核心需求
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      聯絡資訊
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+
+  <!-- Question Card -->
+  <div class="card">
+    <div class="question-label">Step 2 of 4</div>
+    <h2>您目前使用的 PACS 系統狀況？</h2>
+    <p class="card-subtitle">這將幫助我們推薦最適合的整合方案與遷移策略</p>
+
+    <div class="hint">
+      <div class="hint-icon">💡</div>
+      <div class="hint-text">
+        <strong>小提示：</strong>若您目前無系統，我們將推薦全新建置方案；若已有系統，我們會評估整合或遷移的最佳路徑。
+      </div>
+    </div>
+
+    <div class="options">
+      <div class="option">
+        <div class="option-icon">🆕</div>
+        <div class="option-content">
+          <h4>目前無 PACS 系統</h4>
+          <p>想要建置新系統</p>
+        </div>
+      </div>
+      <div class="option selected">
+        <div class="option-icon">🔄</div>
+        <div class="option-content">
+          <h4>已有系統，欲更換</h4>
+          <p>目前系統已無法滿足需求</p>
+        </div>
+      </div>
+      <div class="option">
+        <div class="option-icon">🔗</div>
+        <div class="option-content">
+          <h4>已有系統，欲整合</h4>
+          <p>保留現有系統並新增模組</p>
+        </div>
+      </div>
+      <div class="option">
+        <div class="option-icon">📈</div>
+        <div class="option-content">
+          <h4>已有系統，欲擴充</h4>
+          <p>增加儲存容量或新功能</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-back">← 返回上一步</button>
+      <button class="btn btn-next">下一步 →</button>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

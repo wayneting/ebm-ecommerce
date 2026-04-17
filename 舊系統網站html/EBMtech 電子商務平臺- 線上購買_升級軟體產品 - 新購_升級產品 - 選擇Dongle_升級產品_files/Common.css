@@ -1,0 +1,305 @@
+﻿.HIDE
+{
+    display:none;
+}
+
+.TEXT_CENTER
+{
+    text-align:center;
+}
+
+.TEXT_RIGHT
+{
+    text-align:right;
+}
+
+.VERTICAL_BOTTOM
+{
+    vertical-align:bottom;
+}
+
+.VERTICAL_TOP
+{
+    vertical-align:top;
+}
+
+.BLOCK_CENTER
+{
+    display:block;
+    margin-left:auto; 
+    margin-right:auto;
+}
+
+.FLOAT_RIGHT
+{
+    display:block;
+    float:right;
+}
+.FLOAT_LEFT
+{
+    display:block;
+    float:left;
+}
+.CLEAR_BOTH
+{
+    display:block;
+	clear:both;
+}
+
+.FIX_IE_DIV_HEIGHT
+{
+    font-size:1px;
+    line-height:0;
+}
+
+.FONT9px
+{
+    font-size: 9px;
+}
+
+.FONT12px
+{
+	font-size: 12px;
+}
+.FONT13px
+{
+    font-size: 13px;
+}
+.FONT14px
+{
+    font-size: 14px;
+}
+
+.BOLD
+{
+    font-weight:bold;
+}
+
+.CURSOR_DEFAULT
+{
+    cursor:default
+}
+
+.NOBORDER
+{
+    border-style: none;
+    border-width: 0px;
+    border-collapse: collapse;
+}
+
+.BORDER
+{
+    border:solid 1px black;
+}
+
+.BORDER_GRAY
+{
+    border:solid 1px gray;
+}
+
+.WIDTH1em
+{
+    width:1em;
+}
+.WIDTH2em
+{
+    width:2em;
+}
+.WIDTH3em
+{
+    width:3em;
+}
+.WIDTH4em
+{
+    width:4em;
+}
+.WIDTH5em
+{
+    width:5em;
+}
+.WIDTH6em
+{
+    width:6em;
+}
+.WIDTH7em
+{
+    width:7em;
+}
+.WIDTH8em
+{
+    width:8em;
+}
+.WIDTH9em
+{
+    width:9em;
+}
+.WIDTH10em
+{
+    width:10em;
+}
+.WIDTH15em
+{
+    width:15em;
+}
+.WIDTH20em
+{
+    width:20em;
+}
+
+.MARGIN3px
+{
+    margin:3px;
+}
+
+.MARGIN5px
+{
+    margin:5px;
+}
+
+.MARGIN10px
+{
+    margin:10px;
+}
+
+.PADDING3px
+{
+    padding:3px;
+}
+
+.PADDING5px
+{
+    padding:5px;
+}
+
+.PADDING10px
+{
+    padding:10px;
+}
+
+.COLOR_GRAY
+{
+    color:Gray;
+}
+
+.COLOR_RED
+{
+    color:Red;
+}
+
+.COLOR_BLACK
+{
+    color:Black;
+}
+
+.COLOR_WHITE
+{
+    color:White;
+}
+
+.BGCOLOR_WHITE
+{
+    background-color:White;
+}
+
+.BGCOLOR_LIGHTGRAY
+{
+    background-color:#f6f6f6;
+}
+
+.BGCOLOR_GRAY
+{
+    background-color:Gray;
+}
+
+.BGCOLOR_DEEPBLUE
+{
+    background-color: #000066;
+}
+
+.BGCOLOR_SELECTED
+{
+    background-color:#F79825;
+}
+
+.BGCOLOR_DISABLED
+{
+    background-color:#DDDDDD;
+}
+
+.PROGRESS
+{
+    background-position: left center;
+    background-image: url('../Content/image/progress.gif');
+    background-repeat: no-repeat;
+    padding-left: 18px;
+    color: #1D60FF;
+}
+
+.ALERT
+{
+    background-position: left center;
+    background-image: url('../Content/image/exclamation.png');
+    background-repeat: no-repeat;
+    padding-left: 18px;   
+    font-weight:bold;
+    color:Red;
+}
+
+.POSREL
+{
+    position:relative;
+}
+
+.POSABS
+{
+    position:absolute;
+}
+
+.POSFIX 
+{
+    position: fixed;
+}
+
+.TEXTAREA_FULLWIDTH textarea
+{
+    width:100%;
+}
+
+.INPUT_FULLWIDTH input
+{
+    width:100%;
+}
+
+.RedLink a:link
+{
+    color: #FF0000;
+    text-decoration: underline;
+}
+
+.RedLink a:visited
+{
+    color: #FF0000;
+}
+
+.RedLink a:hover
+{
+    color: #FF0000;
+    text-decoration: none;
+}
+
+.GreenLink a:link
+{
+    color: #009900;
+    text-decoration: underline;
+}
+
+.GreenLink a:visited
+{
+    color: #009900;
+}
+
+.GreenLink a:hover
+{
+    color: #009900;
+    text-decoration: none;
+}

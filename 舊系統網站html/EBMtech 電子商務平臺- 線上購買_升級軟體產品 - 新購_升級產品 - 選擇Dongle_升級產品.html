@@ -1,0 +1,654 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0040)https://6037.ebmtech.com/ECTW/BuyProduct -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>
+	
+	EBMtech 電子商務平臺- 線上購買/升級軟體產品 - 
+	
+	新購/升級產品 - 選擇Dongle
+
+
+</title><link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-ui-1.8.7.custom.css" rel="stylesheet" type="text/css"><link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/Site.css" rel="stylesheet" type="text/css"><link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/Common.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" async="" src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/ga.js"></script><script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-1.9.1.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-ui-1.10.3.custom.js" type="text/javascript"></script>
+    <link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-ui-1.10.3.custom.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript">
+        var EBMECText = {
+            Loading: '載入中，請稍候...',
+            Saving: '儲存中，請稍候...',
+            Deleting: '刪除中，請稍候...',
+            Searching: '查詢中，請稍候...',
+            Handling: '處理中，請稍候...',
+            Computing: '計算中，請稍候...',
+            HasBought: '(已購買)',
+            NotBoughtYet: '(尚未購買)',
+            Han: '和',
+            Against: '互斥',
+            Cancel: '取消',
+            Save: '儲存',
+            Close: '關閉',
+            AddNewProduct: '新增產品',
+            EditProduct: '編輯產品',
+            EditModule: '編輯功能',
+            SortModule: '調整顯示順序',
+            AddNewModule_Select: '新增功能-選擇',
+            AddNewModule_Create: '新增功能-創造',
+            AddNewModule_Copy: '新增功能-選擇既有的項目',
+            ProductSet_Add: '自訂產品套裝-新增',
+            ProductSet_AdminAdd: '產品套裝-新增',
+            ProductSet_Edit: '自訂產品套裝-修改',
+            ProductSet_AdminEdit: '產品套裝-修改',
+            ProductSet_Select: '套用產品套裝',
+            AjaxError: '發生未知的錯誤，請重試，若此問題持續出現，請聯絡技術人員尋求協助' + '<br/>' + '<br/>' + '錯誤訊息：'
+        };
+    </script>   
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/MicrosoftAjax.debug.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/MicrosoftMvcAjax.debug.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/MicrosoftMvcValidation.debug.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/MicrosoftMvcValidation.MyExtend.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-1.4.4.min.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-ui-1.8.7.custom.min.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-ui-dialog-warp.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/jquery-ui-i18n.min.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 新購_升級產品 - 選擇Dongle_升級產品_files/Common.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function() {
+            DIALOGWARP.closeButtonText = EBMECText.Close;
+            DIALOGWARP.LoadingText = EBMECText.Loading;
+            DIALOGWARP.SavingText = EBMECText.Saving;
+            DIALOGWARP.DeletingText = EBMECText.Deleting;
+            DIALOGWARP.SearchingText = EBMECText.Searching;
+            DIALOGWARP.HandlingText = EBMECText.Handling;
+            DIALOGWARP.ComputingText = EBMECText.Computing;
+            COMMON.AjaxErrorText = EBMECText.AjaxError;
+            COMMON.SessionCheckUrl = "https://6037.ebmtech.com/ECTW/Session";
+        });
+    </script>
+    
+    
+
+</head>
+<body>
+    <div class="page">
+        
+    <div id="titlebar">
+        <div class="TEXT_RIGHT FONT12px BOLD COLOR_BLACK BGCOLOR_WHITE PADDING3px">
+            <a href="https://6037.ebmtech.com/ECTW/ShoppingCart">購物車(1)</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/Order">訂單列表</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/Warehouse">Dongle列表</a>
+        |
+        <b>vivi( Vivi )</b> 
+        |
+        <a href="https://6037.ebmtech.com/ECTW/User">帳戶設定</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/Admin">管理界面</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/User/Logout">登出</a>
+
+        </div> 
+        
+    </div>
+    <div id="header">
+        <div>
+            <h1>EBMtech 電子商務平臺</h1>
+        </div>
+        <div class="CLEAR_BOTH"></div>
+        
+        <div id="menucontainer">
+        
+            <ul id="menuleft" class="TabMenu">              
+                <li><a href="https://6037.ebmtech.com/ECTW/">首頁</a></li>
+                <li><a href="https://6037.ebmtech.com/ECTW/ListProduct">產品列表</a></li>
+                
+                        <li><a href="https://6037.ebmtech.com/ECTW/BuyProduct">新購/升級產品</a></li>
+                       
+                        
+            </ul>
+            <div style="clear:both"></div>
+        </div>
+    </div>
+    <div id="main">
+        
+
+    <h2>選擇Dongle</h2>
+    
+    
+       
+    <h3>請由列表中選擇要新購/升級的Dongle</h3>
+    
+    <table>
+        <tbody><tr>
+            <th>新購/升級產品</th>
+            <th>序號</th>
+            <th>狀態</th>
+            <th>最近訂單</th>
+            <th>目前燒錄</th>
+            <th>訂單紀錄</th>
+            
+            <th>備註</th>
+        </tr>
+            
+                <tr>
+                    <td align="center">
+                        
+                                    已在購物車
+                                
+                    </td>
+                    
+
+<td>8000001</td>
+
+
+
+<td>在購物車</td>
+
+        <td>
+            <a href="javascript:void(0);" onclick="$(&#39;#WAREHOUSE_LATEST_ORDER-8000001&#39;).toggle();">顯示最近訂單</a>
+            
+        </td>
+        <td>
+            <a href="javascript:void(0);" onclick="$(&#39;#WAREHOUSE_LATEST_BURNED-8000001&#39;).toggle();">顯示目前已燒錄功能</a>
+            
+        </td>
+
+<td>
+    <a href="javascript:void(0);" onclick="$(&#39;#WAREHOUSE_ORDER_LIST-8000001&#39;).toggle();">顯示所有關聯訂單</a>
+    
+</td>
+
+                    
+                    <td>
+                    
+                    
+                    <button onclick="openDialog(&#39;8000001&#39;)">編輯</button>
+                    <input type="hidden" id="notes_8000001" value="">
+                    </td>
+                </tr>
+                
+                        <tr id="WAREHOUSE_LATEST_ORDER-8000001" class="HIDE">
+                            <td colspan="1"></td>
+                            <td colspan="5">
+                                
+                                        <div class="BOLD COLOR_BLACK">最近的訂單</div>
+                                
+
+<table>
+    <tbody><tr>
+        <th>關聯訂單</th>
+        <td colspan="4">
+            <a href="https://6037.ebmtech.com/ECTW/Order/Detail?OrderID=10605">00010605(新購-以日計費，已付款，尚未燒錄)</a>
+            
+        </td>
+    </tr>
+    <tr>
+        <th>產品</th>
+        <td>PROD001</td>
+        <td>EBM PACS</td>
+        <th>訂單日期</th>
+        <td>2026/4/8 下午 02:43:02</td>
+    </tr>
+    <tr>
+        <th>說明</th>
+        <td colspan="4">
+            
+                        <div>
+                            購買日數:90天
+                        </div>
+                
+        </td>
+    </tr>
+    <tr>
+        <th>功能清單</th>
+        <td colspan="4">
+            <table>
+                <tbody><tr>
+                    <th colspan="2">功能</th>
+                    <th>敘述</th>
+                    <th>數量</th>
+                </tr>
+                 
+                        <tr>
+                            <td> DI001</td>
+                            <td> CR Connection</td>
+                            <td> 允許一臺CR儀器傳入影像</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> DI003</td>
+                            <td> CT Connection</td>
+                            <td> 允許一臺CT傳入影像</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> SI004</td>
+                            <td> 5,000 Studies</td>
+                            <td> 可以在線儲存5000個檢查</td>
+                            <td> 1</td>
+                        </tr>
+                
+            </tbody></table>
+        </td>
+    </tr>
+</tbody></table>
+                            </td>
+                        </tr>
+                
+                        <tr id="WAREHOUSE_LATEST_BURNED-8000001" class="HIDE" style="display: table-row;">
+                            <td colspan="1"></td>
+                            <td colspan="5">
+                                <div class="BOLD COLOR_BLACK">目前已燒錄</div>
+                                
+
+<table>
+    <tbody><tr>
+        <th>關聯訂單</th>
+        <td colspan="4">
+            <a href="https://6037.ebmtech.com/ECTW/Order/Detail?OrderID=4">00000004(新購-以日計費，已付款，已燒錄)</a>
+            
+        </td>
+    </tr>
+    <tr>
+        <th>產品</th>
+        <td>PROD001</td>
+        <td>EBM PACS</td>
+        <th>訂單日期</th>
+        <td>2012/10/24 下午 02:50:25</td>
+    </tr>
+    <tr>
+        <th>說明</th>
+        <td colspan="4">
+            
+                       <div>
+                            到期日:2013/01/29
+                            ，升級日數:90天
+                       </div>     
+                
+        </td>
+    </tr>
+    <tr>
+        <th>功能清單</th>
+        <td colspan="4">
+            <table>
+                <tbody><tr>
+                    <th colspan="2">功能</th>
+                    <th>敘述</th>
+                    <th>數量</th>
+                </tr>
+                 
+                        <tr>
+                            <td> DI012</td>
+                            <td> Multi-modality Connection</td>
+                            <td> 允許一臺任何種類的儀器傳入影像</td>
+                            <td> 20</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> SI004</td>
+                            <td> 5,000 Studies</td>
+                            <td> 可以在線儲存5000個檢查</td>
+                            <td> 20</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> SI005</td>
+                            <td> Worklist SCU</td>
+                            <td> Worklist SCU的接入許可</td>
+                            <td> 20</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> SI006</td>
+                            <td> Coercion</td>
+                            <td> 病患基本資料置換</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> SI010</td>
+                            <td> Auto Route</td>
+                            <td> 自動轉傳影像到其他設備</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> SI011</td>
+                            <td> Store to 3rd party</td>
+                            <td> 傳影像到3rd party軟件</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU001</td>
+                            <td> Concurrent License</td>
+                            <td> 同時上線執照</td>
+                            <td> 100</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU003</td>
+                            <td> Save as JPEG</td>
+                            <td> 影像另存功能</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU004</td>
+                            <td> MPR</td>
+                            <td> 多平面重組</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU010</td>
+                            <td>  Basic Hanging Protocol</td>
+                            <td> 數字乳房攝影看片流程</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU011</td>
+                            <td> Multi-frame</td>
+                            <td> 動態視圖模組</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU012</td>
+                            <td> Windows Print</td>
+                            <td> Windows打印功能</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU014</td>
+                            <td> NET Meeting</td>
+                            <td> 會議功能</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU015</td>
+                            <td> WADO</td>
+                            <td> 支持WADO功能</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU016</td>
+                            <td> DICOM ECG</td>
+                            <td> DICOM ECG模組</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU017</td>
+                            <td> Evidence Doc</td>
+                            <td> Evidence模組</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU018</td>
+                            <td> DICOM SC</td>
+                            <td> SC模組</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU019</td>
+                            <td> Subtraction</td>
+                            <td> 減影功能</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU020</td>
+                            <td> Stack Filter</td>
+                            <td> 疊影運算模組</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU021</td>
+                            <td> Gamma Curve</td>
+                            <td> 伽碼校正</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU022</td>
+                            <td> SIGMOID</td>
+                            <td> SIGMOID曲線</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU023</td>
+                            <td> Palette</td>
+                            <td> 調色盤</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU024</td>
+                            <td> Ultrasound View</td>
+                            <td> 超音測量工具</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU026</td>
+                            <td> Matrix View</td>
+                            <td> 以病人為中心的檢查總覽</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU027</td>
+                            <td> Viewer Call External App</td>
+                            <td> 外部程式整合</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU028</td>
+                            <td> Tile Display</td>
+                            <td> 堆疊序列平鋪顯示</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU029</td>
+                            <td> Viewer Over Two Monitors</td>
+                            <td> 橫跨2個螢幕顯示</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU030</td>
+                            <td> Hyper Boost Access</td>
+                            <td> 大資料影像快速呈現</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU031</td>
+                            <td> Mammo Workstation</td>
+                            <td> Mammo Workstation</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU033</td>
+                            <td> Seat License</td>
+                            <td> iDO Viewer設備上線執照</td>
+                            <td> 30</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU034</td>
+                            <td>  Open DICOM CD/DVD </td>
+                            <td> Open DICOM CD/DVD having DICOMDIR</td>
+                            <td> 1</td>
+                        </tr>
+                 
+                        <tr>
+                            <td> VU035</td>
+                            <td>  Query/Retrieve Other Server </td>
+                            <td>  Query/Retrieve Other Server </td>
+                            <td> 1</td>
+                        </tr>
+                
+            </tbody></table>
+        </td>
+    </tr>
+</tbody></table>
+                            </td>
+                        </tr>
+                
+                        <tr id="WAREHOUSE_ORDER_LIST-8000001" class="HIDE">
+                            <td colspan="1"></td>
+                            <td colspan="5">
+                                <div class="BOLD COLOR_BLACK">關聯訂單(新-&gt;舊)</div>
+                                
+                                        <div>
+                                            <a href="https://6037.ebmtech.com/ECTW/Order/Detail?OrderID=10605">00010605(新購-以日計費，已付款，尚未燒錄)</a>
+                                        </div>
+                                
+                                        <div>
+                                            <a href="https://6037.ebmtech.com/ECTW/Order/Detail?OrderID=18">00000018(新購-以日計費，訂單取消)</a>
+                                        </div>
+                                
+                                        <div>
+                                            <a href="https://6037.ebmtech.com/ECTW/Order/Detail?OrderID=4">00000004(新購-以日計費，已付款，已燒錄)</a>
+                                        </div>
+                                
+                            </td>
+                        </tr>
+                
+    </tbody></table>
+    
+    
+    
+    <div class="MARGIN5px">
+        <input onclick="RedirectTo(&#39;/ECTW/BuyProduct/OrderNewSelectProduct?SerialNumber=EvaluationDongle&#39;);" type="button" value="價格試算(不實際購買)">
+    </div>
+    
+    
+    
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#dialog").dialog({
+                autoOpen: false,
+                height: 380,
+                width: 370,
+
+                show: {
+                    effect: "blind",
+                    duration: 1000
+                },
+                hide: {
+                    effect: "drop",
+                    duration: 1000
+                }
+            });
+        });
+
+
+
+        function openDialog(serialNumber) {
+            $("#plNotesResult").html("");
+            $.ajax({
+                url: '/ECTW/BuyProduct/GetNotes',
+                type: 'Get',
+                async: false,
+                data: { serialNumber: serialNumber },
+                dataType: 'html',
+                success: function (data) {
+                    $("#notes").val(data);
+                },
+                error: function (data) {
+                    $("#notes").val(data);
+                }
+            });
+
+            //noteText = $("#notes_" + serialNumber).val();
+            $("#serialNumber").val(serialNumber);
+
+            //$("input[id=serialNumber]").val(id)
+            //$("#notes").val(noteText);
+            $("#dialog").dialog("open");
+        }
+
+
+        function cheecklenght() {
+            val = $("#notes").val();
+            if (val.length > 1024) {
+                alert("Length of more than 1024");
+                return false;
+            }
+            return true;
+
+        }
+
+        function beginUpdateNotes() {
+            if (!cheecklenght())
+                return false;
+            return true;
+        }
+       
+
+    </script>
+
+
+    </div>
+
+        <div id="footer" class="BGCOLOR_WHITE PADDING3px">
+            <hr style="width:97%;">
+            <span class="COLOR_BLACK" style="margin-right:5px">
+                Copyright (C) 2010 EBM Technologies. All Rights Reserved.
+            </span>
+            <span style="margin-left:5px">
+                <a href="http://www.ebmtech.com/" title="EBMtech Website">www.ebmtech.com</a>
+            </span>
+        </div>
+    </div>
+     <div id="jQdialog" title="" class="HIDE">
+        <div id="jQdialog-content" class="FLOAT_LEFT">$nbsp;</div>
+        <div class="CLEAR_BOTH"></div>
+        <div id="jQdialog-TailMessage" style="margin-top:0.5em;" class="FLOAT_LEFT">$nbsp;</div>
+        <div class="CLEAR_BOTH"></div>
+    </div> 
+    <div id="jQMessage" title="" class="HIDE">
+        <div id="jQMessage-content" style="width:100%;" class="FLOAT_LEFT">$nbsp;</div>
+        <div class="CLEAR_BOTH"></div>
+    </div>
+    
+    <script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-19205686-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+    </script>
+
+
+
+<div class="ui-dialog ui-widget ui-widget-content ui-corner-all  ui-draggable ui-resizable" tabindex="-1" role="dialog" aria-labelledby="ui-dialog-title-dialog" style="display: none; z-index: 1002; outline: 0px; position: absolute; height: auto; width: 370px; top: 384px; left: 797px;"><div class="ui-dialog-titlebar ui-widget-header ui-corner-all ui-helper-clearfix"><span class="ui-dialog-title" id="ui-dialog-title-dialog">Note_Text</span><a href="https://6037.ebmtech.com/ECTW/BuyProduct#" class="ui-dialog-titlebar-close ui-corner-all" role="button"><span class="ui-icon ui-icon-closethick">close</span></a></div><div id="dialog" class="ui-dialog-content ui-widget-content" style="width: auto; min-height: 0px; height: 332.632px;">
+    <form action="https://6037.ebmtech.com/ECTW/BuyProduct/UpdateNotes" method="post" onclick="Sys.Mvc.AsyncForm.handleClick(this, new Sys.UI.DomEvent(event));" onsubmit="Sys.Mvc.AsyncForm.handleSubmit(this, new Sys.UI.DomEvent(event), { insertionMode: Sys.Mvc.InsertionMode.replace, updateTargetId: &#39;plNotesResult&#39;, onBegin: Function.createDelegate(this, beginUpdateNotes) });">
+       <textarea id="notes" name="notes" style="height:250px; width:320px">       </textarea>
+       <input type="hidden" name="serialNumber" id="serialNumber" value="8000001">
+       <p style="text-align:right"><input type="submit" value="儲存"></p>
+       
+    </form>
+    <div id="plNotesResult"></div>
+    </div><div class="ui-resizable-handle ui-resizable-n"></div><div class="ui-resizable-handle ui-resizable-e"></div><div class="ui-resizable-handle ui-resizable-s"></div><div class="ui-resizable-handle ui-resizable-w"></div><div class="ui-resizable-handle ui-resizable-se ui-icon ui-icon-gripsmall-diagonal-se ui-icon-grip-diagonal-se" style="z-index: 1001;"></div><div class="ui-resizable-handle ui-resizable-sw" style="z-index: 1002;"></div><div class="ui-resizable-handle ui-resizable-ne" style="z-index: 1003;"></div><div class="ui-resizable-handle ui-resizable-nw" style="z-index: 1004;"></div></div></body></html>

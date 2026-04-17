@@ -1,0 +1,2652 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0042)https://6037.ebmtech.com/ECTW/ShoppingCart -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><title>
+	
+	EBMtech 電子商務平臺- 線上購買/升級軟體產品 - 
+	
+	購物車-訂購清單
+
+
+</title><link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-ui-1.8.7.custom.css" rel="stylesheet" type="text/css"><link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/Site.css" rel="stylesheet" type="text/css"><link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/Common.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript" async="" src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/ga.js"></script><script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-1.9.1.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-ui-1.10.3.custom.js" type="text/javascript"></script>
+    <link href="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-ui-1.10.3.custom.css" rel="stylesheet" type="text/css">
+    <script type="text/javascript">
+        var EBMECText = {
+            Loading: '載入中，請稍候...',
+            Saving: '儲存中，請稍候...',
+            Deleting: '刪除中，請稍候...',
+            Searching: '查詢中，請稍候...',
+            Handling: '處理中，請稍候...',
+            Computing: '計算中，請稍候...',
+            HasBought: '(已購買)',
+            NotBoughtYet: '(尚未購買)',
+            Han: '和',
+            Against: '互斥',
+            Cancel: '取消',
+            Save: '儲存',
+            Close: '關閉',
+            AddNewProduct: '新增產品',
+            EditProduct: '編輯產品',
+            EditModule: '編輯功能',
+            SortModule: '調整顯示順序',
+            AddNewModule_Select: '新增功能-選擇',
+            AddNewModule_Create: '新增功能-創造',
+            AddNewModule_Copy: '新增功能-選擇既有的項目',
+            ProductSet_Add: '自訂產品套裝-新增',
+            ProductSet_AdminAdd: '產品套裝-新增',
+            ProductSet_Edit: '自訂產品套裝-修改',
+            ProductSet_AdminEdit: '產品套裝-修改',
+            ProductSet_Select: '套用產品套裝',
+            AjaxError: '發生未知的錯誤，請重試，若此問題持續出現，請聯絡技術人員尋求協助' + '<br/>' + '<br/>' + '錯誤訊息：'
+        };
+    </script>   
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/MicrosoftAjax.debug.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/MicrosoftMvcAjax.debug.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/MicrosoftMvcValidation.debug.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/MicrosoftMvcValidation.MyExtend.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-1.4.4.min.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-ui-1.8.7.custom.min.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-ui-dialog-warp.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/jquery-ui-i18n.min.js" type="text/javascript"></script>
+    <script src="./EBMtech 電子商務平臺- 線上購買_升級軟體產品 - 購物車-訂購清單_files/Common.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function() {
+            DIALOGWARP.closeButtonText = EBMECText.Close;
+            DIALOGWARP.LoadingText = EBMECText.Loading;
+            DIALOGWARP.SavingText = EBMECText.Saving;
+            DIALOGWARP.DeletingText = EBMECText.Deleting;
+            DIALOGWARP.SearchingText = EBMECText.Searching;
+            DIALOGWARP.HandlingText = EBMECText.Handling;
+            DIALOGWARP.ComputingText = EBMECText.Computing;
+            COMMON.AjaxErrorText = EBMECText.AjaxError;
+            COMMON.SessionCheckUrl = "https://6037.ebmtech.com/ECTW/Session";
+        });
+    </script>
+    
+    
+
+</head>
+<body>
+    <div class="page">
+        
+    <div id="titlebar">
+        <div class="TEXT_RIGHT FONT12px BOLD COLOR_BLACK BGCOLOR_WHITE PADDING3px">
+            <a href="https://6037.ebmtech.com/ECTW/ShoppingCart">購物車(1)</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/Order">訂單列表</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/Warehouse">Dongle列表</a>
+        |
+        <b>vivi( Vivi )</b> 
+        |
+        <a href="https://6037.ebmtech.com/ECTW/User">帳戶設定</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/Admin">管理界面</a>
+        |
+        <a href="https://6037.ebmtech.com/ECTW/User/Logout">登出</a>
+
+        </div> 
+        
+    </div>
+    <div id="header">
+        <div>
+            <h1>EBMtech 電子商務平臺</h1>
+        </div>
+        <div class="CLEAR_BOTH"></div>
+        
+        <div id="menucontainer">
+        
+            <ul id="menuleft" class="TabMenu">              
+                <li><a href="https://6037.ebmtech.com/ECTW/">首頁</a></li>
+                <li><a href="https://6037.ebmtech.com/ECTW/ListProduct">產品列表</a></li>
+                
+                        <li><a href="https://6037.ebmtech.com/ECTW/BuyProduct">新購/升級產品</a></li>
+                       
+                        
+            </ul>
+            <div style="clear:both"></div>
+        </div>
+    </div>
+    <div id="main">
+        
+
+    <h2>購物車-訂購清單</h2>
+ 
+ 
+ 
+    <form action="https://6037.ebmtech.com/ECTW/ShoppingCart" id="form0" method="post">
+                <table>
+                    <tbody><tr>
+                        <th></th>
+                        <th colspan="2">產品</th>
+                        <th>序號</th>
+                        <th>類型</th>
+                        <th colspan="2">價格</th>
+                        <th>說明</th>
+                        <th></th>
+                    </tr>
+                    
+                            <tr>
+                                <td>
+                                    <a href="javascript:void(0);" onclick="$(&#39;#SHOPPINGCART_MODULE-58e2b8fa-f41b-4bc6-a09c-b65f50380348&#39;).toggle();">顯示細節</a>
+                                    |
+                                    <a href="https://6037.ebmtech.com/ECTW/ShoppingCart/Edit?InfoKey=58e2b8fa-f41b-4bc6-a09c-b65f50380348&amp;IsUpgrade=False">編輯</a>
+                                </td>
+                                
+<td>
+    PROD001
+
+    <input id="Infos_0__Key" name="Infos[0].Key" type="hidden" value="58e2b8fa-f41b-4bc6-a09c-b65f50380348">
+    <input id="Infos_0__ProductID" name="Infos[0].ProductID" type="hidden" value="PROD001">
+    <input id="Infos_0__SerialNumber" name="Infos[0].SerialNumber" type="hidden" value="8000001">
+    <input id="Infos_0__UseDayLicense" name="Infos[0].UseDayLicense" type="hidden" value="True">
+    <input id="Infos_0__DayLicenseCount" name="Infos[0].DayLicenseCount" type="hidden" value="30">
+    <input id="Infos_0__LicenseExpiredDate" name="Infos[0].LicenseExpiredDate" type="hidden" value="">
+    <input id="Infos_0__RemainDayLicenseCount" name="Infos[0].RemainDayLicenseCount" type="hidden" value="30">
+    <input id="Infos_0__OldUnitPriceForDayLicense" name="Infos[0].OldUnitPriceForDayLicense" type="hidden" value="0">
+    <input id="Infos_0__OldTotalForDayLicense" name="Infos[0].OldTotalForDayLicense" type="hidden" value="0">
+    <input id="Infos_0__UnitPriceForDayLicense" name="Infos[0].UnitPriceForDayLicense" type="hidden" value="1581">
+    <input id="Infos_0__TotalForDayLicense" name="Infos[0].TotalForDayLicense" type="hidden" value="47430">
+    <input id="Infos_0__TotalForBuyoutLicense" name="Infos[0].TotalForBuyoutLicense" type="hidden" value="1580001">
+    <input id="Infos_0__OldTotal" name="Infos[0].OldTotal" type="hidden" value="0">
+    <input id="Infos_0__NewTotal" name="Infos[0].NewTotal" type="hidden" value="47430">
+    <input id="Infos_0__UpgradeSourceOrderProductKey" name="Infos[0].UpgradeSourceOrderProductKey" type="hidden" value="">
+    <input id="Infos_0__DayLicenseIsExpired" name="Infos[0].DayLicenseIsExpired" type="hidden" value="False">
+    <input id="Infos_0__IsUpgrade" name="Infos[0].IsUpgrade" type="hidden" value="False">
+</td>
+<td>
+    EBM PACS
+</td>
+<td>
+    8000001
+</td>
+<td>
+     
+            新購
+               
+            -以日計費
+         
+</td>
+<td>NT</td>
+<td align="right">
+    47,430
+</td>
+<td>
+    
+                    <div>
+                    購買日數:30天，每日單價: NT 1,581
+                    </div> 
+            
+</td>
+                                <td>
+                                    <input href="/ECTW/ShoppingCart/Remove?InfoKey=58e2b8fa-f41b-4bc6-a09c-b65f50380348" onclick="ConfirmBeforeCall(&#39;確定要將此項移出購物車嗎?&#39;, function(){$.ajax({ traditional: &#39;true&#39;, dataType: &#39;json&#39;, type: &#39;POST&#39;, url: &#39;/ECTW/ShoppingCart/Remove?InfoKey=58e2b8fa-f41b-4bc6-a09c-b65f50380348&#39;,beforeSend:function(request){ShowModalMessageHandling();return SessionCheck();},error:function(request, status, error){jQueryAjaxFail(request, status, error);},success:function(data, status, request){jQueryAjaxSuccess_ResultIsJSON(data,function(){ReloadPage();});} });});" type="button" value="移除">
+                                </td>
+                            </tr>
+                            <tr id="SHOPPINGCART_MODULE-58e2b8fa-f41b-4bc6-a09c-b65f50380348" class="HIDE">
+                                <td></td>
+                                <td colspan="7">
+                                    <table>
+                                        <tbody><tr>
+                                            <th>ID</th>
+                                            <th>名稱</th>
+                                            <th>敘述</th>
+                                            
+                                                    <th>數量</th>
+                                               
+                                            <th colspan="2">單價</th>
+                                            <th colspan="2">小計</th>
+                                        </tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_0__Key" name="Infos[0].ModuleInfos[0].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        BA001
+        <input id="Infos_0__ModuleInfos_0__ID" name="Infos[0].ModuleInfos[0].ID" type="hidden" value="BA001">
+    </td>
+    <td>
+        Basic Module
+    </td>
+    <td>
+        基礎模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_0__OrderAmount" name="Infos[0].ModuleInfos[0].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_1__Key" name="Infos[0].ModuleInfos[1].Key" type="hidden" value="9913933d-55b8-478f-8a25-ca5dc8a6b2c7">
+        BA002
+        <input id="Infos_0__ModuleInfos_1__ID" name="Infos[0].ModuleInfos[1].ID" type="hidden" value="BA002">
+    </td>
+    <td>
+        Enhanced Module
+    </td>
+    <td>
+        Enhanced Module
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        1
+        <input id="Infos_0__ModuleInfos_1__OrderAmount" name="Infos[0].ModuleInfos[1].OrderAmount" type="hidden" value="1">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        300,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        300,000
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_2__Key" name="Infos[0].ModuleInfos[2].Key" type="hidden" value="c5fa9311-2e3b-4f6d-b043-c768e4c2f0ea">
+        DI001
+        <input id="Infos_0__ModuleInfos_2__ID" name="Infos[0].ModuleInfos[2].ID" type="hidden" value="DI001">
+    </td>
+    <td>
+        CR Connection
+    </td>
+    <td>
+        允許一臺CR儀器傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        1
+        <input id="Infos_0__ModuleInfos_2__OrderAmount" name="Infos[0].ModuleInfos[2].OrderAmount" type="hidden" value="1">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_3__Key" name="Infos[0].ModuleInfos[3].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI002
+        <input id="Infos_0__ModuleInfos_3__ID" name="Infos[0].ModuleInfos[3].ID" type="hidden" value="DI002">
+    </td>
+    <td>
+        DR Connection
+    </td>
+    <td>
+        允許一臺DR儀器傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_3__OrderAmount" name="Infos[0].ModuleInfos[3].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_4__Key" name="Infos[0].ModuleInfos[4].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI003
+        <input id="Infos_0__ModuleInfos_4__ID" name="Infos[0].ModuleInfos[4].ID" type="hidden" value="DI003">
+    </td>
+    <td>
+        CT Connection
+    </td>
+    <td>
+        允許一臺CT傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_4__OrderAmount" name="Infos[0].ModuleInfos[4].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        7,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_5__Key" name="Infos[0].ModuleInfos[5].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI004
+        <input id="Infos_0__ModuleInfos_5__ID" name="Infos[0].ModuleInfos[5].ID" type="hidden" value="DI004">
+    </td>
+    <td>
+        MR Connection
+    </td>
+    <td>
+        允許一臺MRI傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_5__OrderAmount" name="Infos[0].ModuleInfos[5].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        7,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_6__Key" name="Infos[0].ModuleInfos[6].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI005
+        <input id="Infos_0__ModuleInfos_6__ID" name="Infos[0].ModuleInfos[6].ID" type="hidden" value="DI005">
+    </td>
+    <td>
+        US-BW Connection
+    </td>
+    <td>
+        允許一臺灰階超音波傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_6__OrderAmount" name="Infos[0].ModuleInfos[6].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_7__Key" name="Infos[0].ModuleInfos[7].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI006
+        <input id="Infos_0__ModuleInfos_7__ID" name="Infos[0].ModuleInfos[7].ID" type="hidden" value="DI006">
+    </td>
+    <td>
+        US-CL Connection
+    </td>
+    <td>
+        允許一臺彩色超音波傳入影像
+(允許灰階及彩色超音波)
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_7__OrderAmount" name="Infos[0].ModuleInfos[7].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_8__Key" name="Infos[0].ModuleInfos[8].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI007
+        <input id="Infos_0__ModuleInfos_8__ID" name="Infos[0].ModuleInfos[8].ID" type="hidden" value="DI007">
+    </td>
+    <td>
+        PET Connection
+    </td>
+    <td>
+        允許一臺PET傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_8__OrderAmount" name="Infos[0].ModuleInfos[8].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_9__Key" name="Infos[0].ModuleInfos[9].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI008
+        <input id="Infos_0__ModuleInfos_9__ID" name="Infos[0].ModuleInfos[9].ID" type="hidden" value="DI008">
+    </td>
+    <td>
+        XA Connection
+    </td>
+    <td>
+        允許一臺XA傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_9__OrderAmount" name="Infos[0].ModuleInfos[9].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        7,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_10__Key" name="Infos[0].ModuleInfos[10].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI009
+        <input id="Infos_0__ModuleInfos_10__ID" name="Infos[0].ModuleInfos[10].ID" type="hidden" value="DI009">
+    </td>
+    <td>
+        MG Connection
+    </td>
+    <td>
+        允許一臺MG傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_10__OrderAmount" name="Infos[0].ModuleInfos[10].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_11__Key" name="Infos[0].ModuleInfos[11].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI010
+        <input id="Infos_0__ModuleInfos_11__ID" name="Infos[0].ModuleInfos[11].ID" type="hidden" value="DI010">
+    </td>
+    <td>
+        ECG Connection
+    </td>
+    <td>
+        允許一臺DICOM ECG傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_11__OrderAmount" name="Infos[0].ModuleInfos[11].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_12__Key" name="Infos[0].ModuleInfos[12].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI011
+        <input id="Infos_0__ModuleInfos_12__ID" name="Infos[0].ModuleInfos[12].ID" type="hidden" value="DI011">
+    </td>
+    <td>
+        Other Connection
+    </td>
+    <td>
+        允許一臺Other儀器傳入影像
+(或未列在DIooo的儀器)
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_12__OrderAmount" name="Infos[0].ModuleInfos[12].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_13__Key" name="Infos[0].ModuleInfos[13].Key" type="hidden" value="88d24b0f-7eac-42cc-9278-7e4dad0590e2">
+        DI012
+        <input id="Infos_0__ModuleInfos_13__ID" name="Infos[0].ModuleInfos[13].ID" type="hidden" value="DI012">
+    </td>
+    <td>
+        Multi-modality Connection
+    </td>
+    <td>
+        允許一臺任何種類的儀器傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        20
+        <input id="Infos_0__ModuleInfos_13__OrderAmount" name="Infos[0].ModuleInfos[13].OrderAmount" type="hidden" value="20">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        500,000
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_14__Key" name="Infos[0].ModuleInfos[14].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        DI013
+        <input id="Infos_0__ModuleInfos_14__ID" name="Infos[0].ModuleInfos[14].ID" type="hidden" value="DI013">
+    </td>
+    <td>
+        DICOM RF
+    </td>
+    <td>
+        允許一臺RF傳入影像
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_14__OrderAmount" name="Infos[0].ModuleInfos[14].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_15__Key" name="Infos[0].ModuleInfos[15].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI001
+        <input id="Infos_0__ModuleInfos_15__ID" name="Infos[0].ModuleInfos[15].ID" type="hidden" value="SI001">
+    </td>
+    <td>
+        Print Center
+    </td>
+    <td>
+        數位化洗片中心
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_15__OrderAmount" name="Infos[0].ModuleInfos[15].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        250,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_16__Key" name="Infos[0].ModuleInfos[16].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI002
+        <input id="Infos_0__ModuleInfos_16__ID" name="Infos[0].ModuleInfos[16].ID" type="hidden" value="SI002">
+    </td>
+    <td>
+        128 Connections
+    </td>
+    <td>
+        128 連線數
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_16__OrderAmount" name="Infos[0].ModuleInfos[16].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        90,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_17__Key" name="Infos[0].ModuleInfos[17].Key" type="hidden" value="4cdd663c-96ac-415c-af86-a8800321335a">
+        SI004
+        <input id="Infos_0__ModuleInfos_17__ID" name="Infos[0].ModuleInfos[17].ID" type="hidden" value="SI004">
+    </td>
+    <td>
+        5,000 Studies
+    </td>
+    <td>
+        可以在線儲存5000個檢查
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        20
+        <input id="Infos_0__ModuleInfos_17__OrderAmount" name="Infos[0].ModuleInfos[17].OrderAmount" type="hidden" value="20">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        100,000
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_18__Key" name="Infos[0].ModuleInfos[18].Key" type="hidden" value="3b0041ce-c6cc-4402-8366-92fa234b8c3e">
+        SI005
+        <input id="Infos_0__ModuleInfos_18__ID" name="Infos[0].ModuleInfos[18].ID" type="hidden" value="SI005">
+    </td>
+    <td>
+        Worklist SCU
+    </td>
+    <td>
+        Worklist SCU的接入許可
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        20
+        <input id="Infos_0__ModuleInfos_18__OrderAmount" name="Infos[0].ModuleInfos[18].OrderAmount" type="hidden" value="20">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        500,000
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_19__Key" name="Infos[0].ModuleInfos[19].Key" type="hidden" value="7d9ba8a4-0070-4d47-b5ad-ce6b258499d3">
+        SI006
+        <input id="Infos_0__ModuleInfos_19__ID" name="Infos[0].ModuleInfos[19].ID" type="hidden" value="SI006">
+    </td>
+    <td>
+        Coercion
+    </td>
+    <td>
+        病患基本資料置換
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        1
+        <input id="Infos_0__ModuleInfos_19__OrderAmount" name="Infos[0].ModuleInfos[19].OrderAmount" type="hidden" value="1">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        50,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        50,000
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_20__Key" name="Infos[0].ModuleInfos[20].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI007
+        <input id="Infos_0__ModuleInfos_20__ID" name="Infos[0].ModuleInfos[20].ID" type="hidden" value="SI007">
+    </td>
+    <td>
+        VOC PP-100
+    </td>
+    <td>
+        EPSON PP-100光碟燒錄機的使用授權
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_20__OrderAmount" name="Infos[0].ModuleInfos[20].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_21__Key" name="Infos[0].ModuleInfos[21].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI008
+        <input id="Infos_0__ModuleInfos_21__ID" name="Infos[0].ModuleInfos[21].ID" type="hidden" value="SI008">
+    </td>
+    <td>
+        ILM 1GB
+    </td>
+    <td>
+        資料搬移 1GB
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_21__OrderAmount" name="Infos[0].ModuleInfos[21].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_22__Key" name="Infos[0].ModuleInfos[22].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI009
+        <input id="Infos_0__ModuleInfos_22__ID" name="Infos[0].ModuleInfos[22].ID" type="hidden" value="SI009">
+    </td>
+    <td>
+        Advanced Server Archive
+    </td>
+    <td>
+        進階備份系統
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_22__OrderAmount" name="Infos[0].ModuleInfos[22].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        3,000,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_23__Key" name="Infos[0].ModuleInfos[23].Key" type="hidden" value="38ecd450-daf5-4bbb-a533-04677d58ea0a">
+        SI010
+        <input id="Infos_0__ModuleInfos_23__ID" name="Infos[0].ModuleInfos[23].ID" type="hidden" value="SI010">
+    </td>
+    <td>
+        Auto Route
+    </td>
+    <td>
+        自動轉傳影像到其他設備
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        1
+        <input id="Infos_0__ModuleInfos_23__OrderAmount" name="Infos[0].ModuleInfos[23].OrderAmount" type="hidden" value="1">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_24__Key" name="Infos[0].ModuleInfos[24].Key" type="hidden" value="403adbbd-dbd6-4bc4-b7f7-0c0693cc667b">
+        SI011
+        <input id="Infos_0__ModuleInfos_24__ID" name="Infos[0].ModuleInfos[24].ID" type="hidden" value="SI011">
+    </td>
+    <td>
+        Store to 3rd party
+    </td>
+    <td>
+        傳影像到3rd party軟件
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        1
+        <input id="Infos_0__ModuleInfos_24__OrderAmount" name="Infos[0].ModuleInfos[24].OrderAmount" type="hidden" value="1">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        100,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        100,000
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_25__Key" name="Infos[0].ModuleInfos[25].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI012
+        <input id="Infos_0__ModuleInfos_25__ID" name="Infos[0].ModuleInfos[25].ID" type="hidden" value="SI012">
+    </td>
+    <td>
+        Schedule
+    </td>
+    <td>
+        開單/排程/報到系統
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_25__OrderAmount" name="Infos[0].ModuleInfos[25].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1,200,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_26__Key" name="Infos[0].ModuleInfos[26].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI013
+        <input id="Infos_0__ModuleInfos_26__ID" name="Infos[0].ModuleInfos[26].ID" type="hidden" value="SI013">
+    </td>
+    <td>
+        RIS
+    </td>
+    <td>
+        放射科報告系統
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_26__OrderAmount" name="Infos[0].ModuleInfos[26].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        150,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr>
+
+    <td>
+        <input id="Infos_0__ModuleInfos_27__Key" name="Infos[0].ModuleInfos[27].Key" type="hidden" value="525168e1-ddc6-4e5a-81f2-03429d31aa17">
+        SI015
+        <input id="Infos_0__ModuleInfos_27__ID" name="Infos[0].ModuleInfos[27].ID" type="hidden" value="SI015">
+    </td>
+    <td>
+        Run On Workstation
+    </td>
+    <td>
+        允許將 Server 安裝在 Windows Client OS
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        1
+        <input id="Infos_0__ModuleInfos_27__OrderAmount" name="Infos[0].ModuleInfos[27].OrderAmount" type="hidden" value="1">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_28__Key" name="Infos[0].ModuleInfos[28].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI016
+        <input id="Infos_0__ModuleInfos_28__ID" name="Infos[0].ModuleInfos[28].ID" type="hidden" value="SI016">
+    </td>
+    <td>
+         Secondary Storage 
+    </td>
+    <td>
+        Save Images to Secondary Storage 
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_28__OrderAmount" name="Infos[0].ModuleInfos[28].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        750,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_29__Key" name="Infos[0].ModuleInfos[29].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI017
+        <input id="Infos_0__ModuleInfos_29__ID" name="Infos[0].ModuleInfos[29].ID" type="hidden" value="SI017">
+    </td>
+    <td>
+        DDC
+    </td>
+    <td>
+        Allow Run DDC
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_29__OrderAmount" name="Infos[0].ModuleInfos[29].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        300,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_30__Key" name="Infos[0].ModuleInfos[30].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI020
+        <input id="Infos_0__ModuleInfos_30__ID" name="Infos[0].ModuleInfos[30].ID" type="hidden" value="SI020">
+    </td>
+    <td>
+         Can install server on new OS
+    </td>
+    <td>
+         Can install server on new OS
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_30__OrderAmount" name="Infos[0].ModuleInfos[30].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_31__Key" name="Infos[0].ModuleInfos[31].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI022
+        <input id="Infos_0__ModuleInfos_31__ID" name="Infos[0].ModuleInfos[31].ID" type="hidden" value="SI022">
+    </td>
+    <td>
+        UniECG Concurrent License
+    </td>
+    <td>
+        UniECG Concurrent License
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_31__OrderAmount" name="Infos[0].ModuleInfos[31].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        50,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_32__Key" name="Infos[0].ModuleInfos[32].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI025
+        <input id="Infos_0__ModuleInfos_32__ID" name="Infos[0].ModuleInfos[32].ID" type="hidden" value="SI025">
+    </td>
+    <td>
+        Advanced Worklist
+    </td>
+    <td>
+        Advanced Worklist
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_32__OrderAmount" name="Infos[0].ModuleInfos[32].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        150,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_33__Key" name="Infos[0].ModuleInfos[33].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI026
+        <input id="Infos_0__ModuleInfos_33__ID" name="Infos[0].ModuleInfos[33].ID" type="hidden" value="SI026">
+    </td>
+    <td>
+        AI Module
+    </td>
+    <td>
+        AI Module
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_33__OrderAmount" name="Infos[0].ModuleInfos[33].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        500,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_34__Key" name="Infos[0].ModuleInfos[34].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        SI028
+        <input id="Infos_0__ModuleInfos_34__ID" name="Infos[0].ModuleInfos[34].ID" type="hidden" value="SI028">
+    </td>
+    <td>
+        QC
+    </td>
+    <td>
+        QC
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_34__OrderAmount" name="Infos[0].ModuleInfos[34].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        350,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_35__Key" name="Infos[0].ModuleInfos[35].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU001
+        <input id="Infos_0__ModuleInfos_35__ID" name="Infos[0].ModuleInfos[35].ID" type="hidden" value="VU001">
+    </td>
+    <td>
+        Concurrent License
+    </td>
+    <td>
+        同時上線執照
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_35__OrderAmount" name="Infos[0].ModuleInfos[35].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_36__Key" name="Infos[0].ModuleInfos[36].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU002
+        <input id="Infos_0__ModuleInfos_36__ID" name="Infos[0].ModuleInfos[36].ID" type="hidden" value="VU002">
+    </td>
+    <td>
+        VOC@1000
+    </td>
+    <td>
+        可燒錄1000片光碟，並附上免費的Viewer
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_36__OrderAmount" name="Infos[0].ModuleInfos[36].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_37__Key" name="Infos[0].ModuleInfos[37].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU003
+        <input id="Infos_0__ModuleInfos_37__ID" name="Infos[0].ModuleInfos[37].ID" type="hidden" value="VU003">
+    </td>
+    <td>
+        Save as JPEG
+    </td>
+    <td>
+        影像另存功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_37__OrderAmount" name="Infos[0].ModuleInfos[37].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_38__Key" name="Infos[0].ModuleInfos[38].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU004
+        <input id="Infos_0__ModuleInfos_38__ID" name="Infos[0].ModuleInfos[38].ID" type="hidden" value="VU004">
+    </td>
+    <td>
+        MPR
+    </td>
+    <td>
+        多平面重組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_38__OrderAmount" name="Infos[0].ModuleInfos[38].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_39__Key" name="Infos[0].ModuleInfos[39].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU005
+        <input id="Infos_0__ModuleInfos_39__ID" name="Infos[0].ModuleInfos[39].ID" type="hidden" value="VU005">
+    </td>
+    <td>
+        Real-time MPR
+    </td>
+    <td>
+        實時多平面重組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_39__OrderAmount" name="Infos[0].ModuleInfos[39].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        500,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_40__Key" name="Infos[0].ModuleInfos[40].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU006
+        <input id="Infos_0__ModuleInfos_40__ID" name="Infos[0].ModuleInfos[40].ID" type="hidden" value="VU006">
+    </td>
+    <td>
+        JPEG2000
+    </td>
+    <td>
+        下載影像可壓縮
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_40__OrderAmount" name="Infos[0].ModuleInfos[40].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_41__Key" name="Infos[0].ModuleInfos[41].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU007
+        <input id="Infos_0__ModuleInfos_41__ID" name="Infos[0].ModuleInfos[41].ID" type="hidden" value="VU007">
+    </td>
+    <td>
+        Orthopedic view
+    </td>
+    <td>
+        骨科測量模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_41__OrderAmount" name="Infos[0].ModuleInfos[41].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        100,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_42__Key" name="Infos[0].ModuleInfos[42].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU008
+        <input id="Infos_0__ModuleInfos_42__ID" name="Infos[0].ModuleInfos[42].ID" type="hidden" value="VU008">
+    </td>
+    <td>
+        Image Fusion
+    </td>
+    <td>
+        影像融合
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_42__OrderAmount" name="Infos[0].ModuleInfos[42].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        50,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_43__Key" name="Infos[0].ModuleInfos[43].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU009
+        <input id="Infos_0__ModuleInfos_43__ID" name="Infos[0].ModuleInfos[43].ID" type="hidden" value="VU009">
+    </td>
+    <td>
+        Web 3D
+    </td>
+    <td>
+        可用IE操作的三維功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_43__OrderAmount" name="Infos[0].ModuleInfos[43].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        500,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_44__Key" name="Infos[0].ModuleInfos[44].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU010
+        <input id="Infos_0__ModuleInfos_44__ID" name="Infos[0].ModuleInfos[44].ID" type="hidden" value="VU010">
+    </td>
+    <td>
+         Basic Hanging Protocol
+    </td>
+    <td>
+        數字乳房攝影看片流程
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_44__OrderAmount" name="Infos[0].ModuleInfos[44].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_45__Key" name="Infos[0].ModuleInfos[45].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU011
+        <input id="Infos_0__ModuleInfos_45__ID" name="Infos[0].ModuleInfos[45].ID" type="hidden" value="VU011">
+    </td>
+    <td>
+        Multi-frame
+    </td>
+    <td>
+        動態視圖模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_45__OrderAmount" name="Infos[0].ModuleInfos[45].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_46__Key" name="Infos[0].ModuleInfos[46].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU012
+        <input id="Infos_0__ModuleInfos_46__ID" name="Infos[0].ModuleInfos[46].ID" type="hidden" value="VU012">
+    </td>
+    <td>
+        Windows Print
+    </td>
+    <td>
+        Windows打印功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_46__OrderAmount" name="Infos[0].ModuleInfos[46].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_47__Key" name="Infos[0].ModuleInfos[47].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU013
+        <input id="Infos_0__ModuleInfos_47__ID" name="Infos[0].ModuleInfos[47].ID" type="hidden" value="VU013">
+    </td>
+    <td>
+        DICOM Print
+    </td>
+    <td>
+        DICOM打印功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_47__OrderAmount" name="Infos[0].ModuleInfos[47].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_48__Key" name="Infos[0].ModuleInfos[48].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU014
+        <input id="Infos_0__ModuleInfos_48__ID" name="Infos[0].ModuleInfos[48].ID" type="hidden" value="VU014">
+    </td>
+    <td>
+        NET Meeting
+    </td>
+    <td>
+        會議功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_48__OrderAmount" name="Infos[0].ModuleInfos[48].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_49__Key" name="Infos[0].ModuleInfos[49].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU015
+        <input id="Infos_0__ModuleInfos_49__ID" name="Infos[0].ModuleInfos[49].ID" type="hidden" value="VU015">
+    </td>
+    <td>
+        WADO
+    </td>
+    <td>
+        支持WADO功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_49__OrderAmount" name="Infos[0].ModuleInfos[49].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        500,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_50__Key" name="Infos[0].ModuleInfos[50].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU016
+        <input id="Infos_0__ModuleInfos_50__ID" name="Infos[0].ModuleInfos[50].ID" type="hidden" value="VU016">
+    </td>
+    <td>
+        DICOM ECG
+    </td>
+    <td>
+        DICOM ECG模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_50__OrderAmount" name="Infos[0].ModuleInfos[50].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        75,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_51__Key" name="Infos[0].ModuleInfos[51].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU017
+        <input id="Infos_0__ModuleInfos_51__ID" name="Infos[0].ModuleInfos[51].ID" type="hidden" value="VU017">
+    </td>
+    <td>
+        Evidence Doc
+    </td>
+    <td>
+        Evidence模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_51__OrderAmount" name="Infos[0].ModuleInfos[51].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_52__Key" name="Infos[0].ModuleInfos[52].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU018
+        <input id="Infos_0__ModuleInfos_52__ID" name="Infos[0].ModuleInfos[52].ID" type="hidden" value="VU018">
+    </td>
+    <td>
+        DICOM SC
+    </td>
+    <td>
+        SC模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_52__OrderAmount" name="Infos[0].ModuleInfos[52].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_53__Key" name="Infos[0].ModuleInfos[53].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU019
+        <input id="Infos_0__ModuleInfos_53__ID" name="Infos[0].ModuleInfos[53].ID" type="hidden" value="VU019">
+    </td>
+    <td>
+        Subtraction
+    </td>
+    <td>
+        減影功能
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_53__OrderAmount" name="Infos[0].ModuleInfos[53].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        30,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_54__Key" name="Infos[0].ModuleInfos[54].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU020
+        <input id="Infos_0__ModuleInfos_54__ID" name="Infos[0].ModuleInfos[54].ID" type="hidden" value="VU020">
+    </td>
+    <td>
+        Stack Filter
+    </td>
+    <td>
+        疊影運算模組
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_54__OrderAmount" name="Infos[0].ModuleInfos[54].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_55__Key" name="Infos[0].ModuleInfos[55].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU021
+        <input id="Infos_0__ModuleInfos_55__ID" name="Infos[0].ModuleInfos[55].ID" type="hidden" value="VU021">
+    </td>
+    <td>
+        Gamma Curve
+    </td>
+    <td>
+        伽碼校正
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_55__OrderAmount" name="Infos[0].ModuleInfos[55].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_56__Key" name="Infos[0].ModuleInfos[56].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU022
+        <input id="Infos_0__ModuleInfos_56__ID" name="Infos[0].ModuleInfos[56].ID" type="hidden" value="VU022">
+    </td>
+    <td>
+        SIGMOID
+    </td>
+    <td>
+        SIGMOID曲線
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_56__OrderAmount" name="Infos[0].ModuleInfos[56].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_57__Key" name="Infos[0].ModuleInfos[57].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU023
+        <input id="Infos_0__ModuleInfos_57__ID" name="Infos[0].ModuleInfos[57].ID" type="hidden" value="VU023">
+    </td>
+    <td>
+        Palette
+    </td>
+    <td>
+        調色盤
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_57__OrderAmount" name="Infos[0].ModuleInfos[57].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_58__Key" name="Infos[0].ModuleInfos[58].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU024
+        <input id="Infos_0__ModuleInfos_58__ID" name="Infos[0].ModuleInfos[58].ID" type="hidden" value="VU024">
+    </td>
+    <td>
+        Ultrasound View
+    </td>
+    <td>
+        超音測量工具
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_58__OrderAmount" name="Infos[0].ModuleInfos[58].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_59__Key" name="Infos[0].ModuleInfos[59].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU025
+        <input id="Infos_0__ModuleInfos_59__ID" name="Infos[0].ModuleInfos[59].ID" type="hidden" value="VU025">
+    </td>
+    <td>
+        DICOM Print Advance
+    </td>
+    <td>
+        DICOM排版打印
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_59__OrderAmount" name="Infos[0].ModuleInfos[59].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        300,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_60__Key" name="Infos[0].ModuleInfos[60].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU026
+        <input id="Infos_0__ModuleInfos_60__ID" name="Infos[0].ModuleInfos[60].ID" type="hidden" value="VU026">
+    </td>
+    <td>
+        Matrix View
+    </td>
+    <td>
+        以病人為中心的檢查總覽
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_60__OrderAmount" name="Infos[0].ModuleInfos[60].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_61__Key" name="Infos[0].ModuleInfos[61].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU027
+        <input id="Infos_0__ModuleInfos_61__ID" name="Infos[0].ModuleInfos[61].ID" type="hidden" value="VU027">
+    </td>
+    <td>
+        Viewer Call External App
+    </td>
+    <td>
+        外部程式整合
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_61__OrderAmount" name="Infos[0].ModuleInfos[61].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_62__Key" name="Infos[0].ModuleInfos[62].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU028
+        <input id="Infos_0__ModuleInfos_62__ID" name="Infos[0].ModuleInfos[62].ID" type="hidden" value="VU028">
+    </td>
+    <td>
+        Tile Display
+    </td>
+    <td>
+        堆疊序列平鋪顯示
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_62__OrderAmount" name="Infos[0].ModuleInfos[62].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        2,500
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_63__Key" name="Infos[0].ModuleInfos[63].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU029
+        <input id="Infos_0__ModuleInfos_63__ID" name="Infos[0].ModuleInfos[63].ID" type="hidden" value="VU029">
+    </td>
+    <td>
+        Viewer Over Two Monitors
+    </td>
+    <td>
+        橫跨2個螢幕顯示
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_63__OrderAmount" name="Infos[0].ModuleInfos[63].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        10,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_64__Key" name="Infos[0].ModuleInfos[64].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU030
+        <input id="Infos_0__ModuleInfos_64__ID" name="Infos[0].ModuleInfos[64].ID" type="hidden" value="VU030">
+    </td>
+    <td>
+        Hyper Boost Access
+    </td>
+    <td>
+        大資料影像快速呈現
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_64__OrderAmount" name="Infos[0].ModuleInfos[64].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_65__Key" name="Infos[0].ModuleInfos[65].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU031
+        <input id="Infos_0__ModuleInfos_65__ID" name="Infos[0].ModuleInfos[65].ID" type="hidden" value="VU031">
+    </td>
+    <td>
+        Mammo Workstation
+    </td>
+    <td>
+        Mammo Workstation
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_65__OrderAmount" name="Infos[0].ModuleInfos[65].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_66__Key" name="Infos[0].ModuleInfos[66].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU032
+        <input id="Infos_0__ModuleInfos_66__ID" name="Infos[0].ModuleInfos[66].ID" type="hidden" value="VU032">
+    </td>
+    <td>
+        Mammo Multiple Hanging Protocol
+    </td>
+    <td>
+        乳房影像多重掛片原則
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_66__OrderAmount" name="Infos[0].ModuleInfos[66].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        750,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_67__Key" name="Infos[0].ModuleInfos[67].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU033
+        <input id="Infos_0__ModuleInfos_67__ID" name="Infos[0].ModuleInfos[67].ID" type="hidden" value="VU033">
+    </td>
+    <td>
+        Seat License
+    </td>
+    <td>
+        iDO Viewer設備上線執照
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_67__OrderAmount" name="Infos[0].ModuleInfos[67].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        75,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_68__Key" name="Infos[0].ModuleInfos[68].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU034
+        <input id="Infos_0__ModuleInfos_68__ID" name="Infos[0].ModuleInfos[68].ID" type="hidden" value="VU034">
+    </td>
+    <td>
+         Open DICOM CD/DVD 
+    </td>
+    <td>
+        Open DICOM CD/DVD having DICOMDIR
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_68__OrderAmount" name="Infos[0].ModuleInfos[68].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        5,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_69__Key" name="Infos[0].ModuleInfos[69].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU035
+        <input id="Infos_0__ModuleInfos_69__ID" name="Infos[0].ModuleInfos[69].ID" type="hidden" value="VU035">
+    </td>
+    <td>
+         Query/Retrieve Other Server 
+    </td>
+    <td>
+         Query/Retrieve Other Server 
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_69__OrderAmount" name="Infos[0].ModuleInfos[69].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        750,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_70__Key" name="Infos[0].ModuleInfos[70].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU036
+        <input id="Infos_0__ModuleInfos_70__ID" name="Infos[0].ModuleInfos[70].ID" type="hidden" value="VU036">
+    </td>
+    <td>
+         Mammo Tomo Hanging Protocol 
+    </td>
+    <td>
+         Mammo Tomo Hanging Protocol 
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_70__OrderAmount" name="Infos[0].ModuleInfos[70].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        25,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_71__Key" name="Infos[0].ModuleInfos[71].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU037
+        <input id="Infos_0__ModuleInfos_71__ID" name="Infos[0].ModuleInfos[71].ID" type="hidden" value="VU037">
+    </td>
+    <td>
+        Open CT Images more than 3000
+    </td>
+    <td>
+        Open CT Images more than 3000
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_71__OrderAmount" name="Infos[0].ModuleInfos[71].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        150,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_72__Key" name="Infos[0].ModuleInfos[72].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU038
+        <input id="Infos_0__ModuleInfos_72__ID" name="Infos[0].ModuleInfos[72].ID" type="hidden" value="VU038">
+    </td>
+    <td>
+        Ophthalmology Tomo
+    </td>
+    <td>
+        Ophthalmology Tomo
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_72__OrderAmount" name="Infos[0].ModuleInfos[72].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        90,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_73__Key" name="Infos[0].ModuleInfos[73].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU039
+        <input id="Infos_0__ModuleInfos_73__ID" name="Infos[0].ModuleInfos[73].ID" type="hidden" value="VU039">
+    </td>
+    <td>
+        Support MobiPACS Pro
+    </td>
+    <td>
+        Support MobiPACS Pro
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_73__OrderAmount" name="Infos[0].ModuleInfos[73].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        150,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_74__Key" name="Infos[0].ModuleInfos[74].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU043
+        <input id="Infos_0__ModuleInfos_74__ID" name="Infos[0].ModuleInfos[74].ID" type="hidden" value="VU043">
+    </td>
+    <td>
+        General Hanging Protocol
+    </td>
+    <td>
+        General Hanging Protocol
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_74__OrderAmount" name="Infos[0].ModuleInfos[74].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        50,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_75__Key" name="Infos[0].ModuleInfos[75].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU044
+        <input id="Infos_0__ModuleInfos_75__ID" name="Infos[0].ModuleInfos[75].ID" type="hidden" value="VU044">
+    </td>
+    <td>
+        Pangea Dental
+    </td>
+    <td>
+        Hanging Protocol for Dental Images
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_75__OrderAmount" name="Infos[0].ModuleInfos[75].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        1,800,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_76__Key" name="Infos[0].ModuleInfos[76].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU045
+        <input id="Infos_0__ModuleInfos_76__ID" name="Infos[0].ModuleInfos[76].ID" type="hidden" value="VU045">
+    </td>
+    <td>
+        WEB7210
+    </td>
+    <td>
+        Support Win 10 client When server is version 7.2
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_76__OrderAmount" name="Infos[0].ModuleInfos[76].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        150,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_77__Key" name="Infos[0].ModuleInfos[77].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU046
+        <input id="Infos_0__ModuleInfos_77__ID" name="Infos[0].ModuleInfos[77].ID" type="hidden" value="VU046">
+    </td>
+    <td>
+        WEB8210
+    </td>
+    <td>
+        Support Win 10 client when server is version 8.2
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_77__OrderAmount" name="Infos[0].ModuleInfos[77].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        75,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_78__Key" name="Infos[0].ModuleInfos[78].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU047
+        <input id="Infos_0__ModuleInfos_78__ID" name="Infos[0].ModuleInfos[78].ID" type="hidden" value="VU047">
+    </td>
+    <td>
+        Curved MPR
+    </td>
+    <td>
+        Curved MPR
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_78__OrderAmount" name="Infos[0].ModuleInfos[78].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        30,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_79__Key" name="Infos[0].ModuleInfos[79].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU048
+        <input id="Infos_0__ModuleInfos_79__ID" name="Infos[0].ModuleInfos[79].ID" type="hidden" value="VU048">
+    </td>
+    <td>
+        HTML5 Viewer
+    </td>
+    <td>
+        HTML5 Viewer
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_79__OrderAmount" name="Infos[0].ModuleInfos[79].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        600,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+        <tr class="HIDE">
+
+    <td>
+        <input id="Infos_0__ModuleInfos_80__Key" name="Infos[0].ModuleInfos[80].Key" type="hidden" value="00000000-0000-0000-0000-000000000000">
+        VU049
+        <input id="Infos_0__ModuleInfos_80__ID" name="Infos[0].ModuleInfos[80].ID" type="hidden" value="VU049">
+    </td>
+    <td>
+        Advanced HTML5 Viewer
+    </td>
+    <td>
+        Advanced HTML5 Viewer
+    </td>
+    
+    <td class="TEXT_RIGHT">
+        0
+        <input id="Infos_0__ModuleInfos_80__OrderAmount" name="Infos[0].ModuleInfos[80].OrderAmount" type="hidden" value="0">
+    </td>
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        480,000
+    </td>
+
+    <td>NT</td>
+    <td class="TEXT_RIGHT">
+        0
+    </td>
+</tr>
+                                        
+                                    </tbody></table>
+                                </td>
+                                <td></td>
+                            </tr>
+                    
+                    <tr>
+                        <td colspan="8" align="right">
+                            共 1 項商品
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr class="COLOR_RED BOLD">
+                        <td colspan="4"></td>
+                        <th>訂購總價</th>
+                        <td>NT</td>
+                        <td align="right">47,430</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    
+                    <tr>
+                        <td colspan="4"></td>
+                        <th>可用儲值金額</th>
+                        <td>NT</td>
+                        <td align="right">0</td>
+                        <td colspan="2"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"></td>
+                        <th class="COLOR_RED BOLD">付款方式</th>
+                        <td colspan="4">
+                            
+<div>
+
+            <input type="radio" id="PaymentTypeID_0" name="PaymentTypeID" value="0" checked="checked">
+            <label for="PaymentTypeID_0">匯款</label>
+    
+            <input type="radio" id="PaymentTypeID_1" name="PaymentTypeID" value="1" disabled="Disabled">
+            <label for="PaymentTypeID_1">扣儲值金 (餘額不足，無法使用) </label>
+    
+</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="9" align="center">
+                            <input type="submit" value="下一步-&gt;確認訂單">
+                        </td>
+                    </tr>
+                </tbody></table>         
+                
+                <div class="validation-summary-valid" id="validationSummary"><ul><li style="display:none"></li>
+</ul></div>
+                          
+                <div>
+                    <a href="https://6037.ebmtech.com/ECTW/BuyProduct">繼續選購</a>
+                </div>                      
+        </form><script type="text/javascript">
+//<![CDATA[
+if (!window.mvcClientValidationMetadata) { window.mvcClientValidationMetadata = []; }
+window.mvcClientValidationMetadata.push({"Fields":[],"FormId":"form0","ReplaceValidationSummary":true,"ValidationSummaryId":"validationSummary"});
+//]]>
+</script>
+    </div>
+
+        <div id="footer" class="BGCOLOR_WHITE PADDING3px">
+            <hr style="width:97%;">
+            <span class="COLOR_BLACK" style="margin-right:5px">
+                Copyright (C) 2010 EBM Technologies. All Rights Reserved.
+            </span>
+            <span style="margin-left:5px">
+                <a href="http://www.ebmtech.com/" title="EBMtech Website">www.ebmtech.com</a>
+            </span>
+        </div>
+    </div>
+     <div id="jQdialog" title="" class="HIDE">
+        <div id="jQdialog-content" class="FLOAT_LEFT">$nbsp;</div>
+        <div class="CLEAR_BOTH"></div>
+        <div id="jQdialog-TailMessage" style="margin-top:0.5em;" class="FLOAT_LEFT">$nbsp;</div>
+        <div class="CLEAR_BOTH"></div>
+    </div> 
+    <div id="jQMessage" title="" class="HIDE">
+        <div id="jQMessage-content" style="width:100%;" class="FLOAT_LEFT">$nbsp;</div>
+        <div class="CLEAR_BOTH"></div>
+    </div>
+    
+    <script type="text/javascript">
+
+        var _gaq = _gaq || [];
+        _gaq.push(['_setAccount', 'UA-19205686-1']);
+        _gaq.push(['_trackPageview']);
+
+        (function() {
+            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+        })();
+
+    </script>
+
+
+
+</body></html>
